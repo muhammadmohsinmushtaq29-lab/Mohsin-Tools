@@ -549,7 +549,7 @@ return `${pageHead(title,tools.find(t=>t.id===id)?.desc||"")}<div class="panel">
 }
 let idPhotoData="",idLogoData="",cvPhotoData="";
 function readImg(file,cb){if(!file)return cb("");if(!file.type.startsWith("image/")){alert("Please choose an image file (JPG, PNG or WebP).");return}if(file.size>2e6){alert("The image must be under 2 MB.");return}const r=new FileReader();r.onload=()=>cb(r.result);r.onerror=()=>alert("Could not read this image.");r.readAsDataURL(file)}
-function idPage(){idPhotoData="";idLogoData="";idPhotoFile=null;return `${pageHead("ID Card Designer","Create a printable Student or Teacher / Staff ID card with a front and a back side.")}<div class="two-col"><section class="panel no-print"><div class="form-grid">${selectField("Card type","idType",["Student ID Card","Teacher / Staff ID Card"])}${selectField("Card design","idDesign",["Modern Professional","Corporate Clean","Portrait Premium","Dark Elite"])}${selectField("Print layout","idLayout",["Single set (front + back)","A4 sheet: 3 sets"])}${field("School / institution name","idSchool","School / College")}<div class="field"><label for="idLogo">School logo (optional)</label><input id="idLogo" type="file" accept="image/*"></div><div class="field"><label for="idPhoto">Photo (JPG, JPEG or PNG)</label><input id="idPhoto" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"><div class="actions" style="margin-top:8px">${btn("Crop / change background",'id="idCrop"')}</div><small class="muted">Cropped to 160 × 200 px. Background: white, blue or black.</small></div>${field("Student name","idName","Full name")}${field("Father's name","idFather","")}${field("Class","idClass","e.g. Class 8")}${field("Roll number","idRoll","e.g. 021")}${field("Session / validity","idSession","2026–2027")}${field("Back side: Blood group","idBlood","e.g. B+")}${field("Back side: Date of birth","idDob","e.g. 12-03-2012")}${field("Back side: Contact phone","idPhone","03xx xxxxxxx")}${field("Back side: Emergency / guardian phone","idEmerg","03xx xxxxxxx")}<div class="field full"><label for="idColor">Card color</label><div class="id-sw"><button type="button" class="sw" data-c="#1459a8" style="background:#1459a8" aria-label="Blue"></button><button type="button" class="sw" data-c="#0b2a5b" style="background:#0b2a5b" aria-label="Navy"></button><button type="button" class="sw" data-c="#0f7b4d" style="background:#0f7b4d" aria-label="Green"></button><button type="button" class="sw" data-c="#0a5c36" style="background:#0a5c36" aria-label="Dark green"></button><button type="button" class="sw" data-c="#c0262d" style="background:#c0262d" aria-label="Red"></button><button type="button" class="sw" data-c="#7a1230" style="background:#7a1230" aria-label="Maroon"></button><button type="button" class="sw" data-c="#6b2fa0" style="background:#6b2fa0" aria-label="Purple"></button><button type="button" class="sw" data-c="#e8710a" style="background:#e8710a" aria-label="Orange"></button><button type="button" class="sw" data-c="#0e8a8a" style="background:#0e8a8a" aria-label="Teal"></button><button type="button" class="sw" data-c="#b8860b" style="background:#b8860b" aria-label="Gold"></button><button type="button" class="sw" data-c="#d63384" style="background:#d63384" aria-label="Pink"></button><button type="button" class="sw" data-c="#1b1b1f" style="background:#1b1b1f" aria-label="Black"></button><input id="idColor" type="color" value="#1459a8" aria-label="Custom color"></div><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="idLogoCol">Use logo colour</button></div></div><div class="field full"><label for="idUse2"><input type="checkbox" id="idUse2"> Accent layer colour (second colour)</label><div class="id-sw"><input id="idColor2" type="color" value="#d4a017" aria-label="Accent layer colour"><button type="button" class="btn" id="idSwap">Swap colours</button></div></div><div class="field"><label for="idFont">Card font</label><select id="idFont"><option>Default</option><option>Arial / Helvetica</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Times New Roman</option><option>Georgia</option><option>Palatino</option><option>Courier New</option><option>Impact (bold)</option><option>Urdu - Naskh</option><option>Urdu - Nastaleeq</option></select></div><div class="field"><label for="idFontSize">Text size: <b id="idFsVal">100%</b></label><input id="idFontSize" type="range" min="75" max="130" step="5" value="100"></div><div class="field full"><label for="idAddr">Back side: address</label><input id="idAddr" placeholder="School address"></div><div class="field full"><label for="idBack">Back side: note</label><textarea id="idBack" placeholder="If found, please return this card to the school."></textarea></div>${field("Back side: signature title","idSign","e.g. Principal")}</div><div class="actions">${btn("Update card","id=\"idUpdate\"","primary")}${btn("Print / Save PDF","id=\"printBtn\"")}${btn("Save project","id=\"idSave\"")}</div></section><section class="panel"><h2>Card preview</h2><div id="idPreview" class="preview"></div></section></div>`}
+function idPage(){idPhotoData="";idLogoData="";idPhotoFile=null;return `${pageHead("ID Card Designer","Create a printable Student or Teacher / Staff ID card with a front and a back side.")}<div class="two-col"><section class="panel no-print"><div class="form-grid">${selectField("Card type","idType",["Student ID Card","Teacher / Staff ID Card"])}${selectField("Card design","idDesign",["Modern Professional","Corporate Clean","Portrait Premium","Dark Elite"])}${field("School / institution name","idSchool","School / College")}<div class="field"><label for="idLogo">School logo (optional)</label><input id="idLogo" type="file" accept="image/*"></div><div class="field"><label for="idPhoto">Photo (JPG, JPEG or PNG)</label><input id="idPhoto" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"><div class="actions" style="margin-top:8px">${btn("Crop / change background",'id="idCrop"')}</div><small class="muted">Cropped to 160 × 200 px. Background: white, blue or black.</small></div>${field("Student name","idName","Full name")}${field("Father's name","idFather","")}${field("Class","idClass","e.g. Class 8")}${field("Roll number","idRoll","e.g. 021")}${field("Session / validity","idSession","2026–2027")}${field("Back side: Blood group","idBlood","e.g. B+")}${field("Back side: Date of birth","idDob","e.g. 12-03-2012")}${field("Back side: Contact phone","idPhone","03xx xxxxxxx")}${field("Back side: Emergency / guardian phone","idEmerg","03xx xxxxxxx")}<div class="field full"><label for="idColor">Card color</label><div class="id-sw"><button type="button" class="sw" data-c="#1459a8" style="background:#1459a8" aria-label="Blue"></button><button type="button" class="sw" data-c="#0b2a5b" style="background:#0b2a5b" aria-label="Navy"></button><button type="button" class="sw" data-c="#0f7b4d" style="background:#0f7b4d" aria-label="Green"></button><button type="button" class="sw" data-c="#0a5c36" style="background:#0a5c36" aria-label="Dark green"></button><button type="button" class="sw" data-c="#c0262d" style="background:#c0262d" aria-label="Red"></button><button type="button" class="sw" data-c="#7a1230" style="background:#7a1230" aria-label="Maroon"></button><button type="button" class="sw" data-c="#6b2fa0" style="background:#6b2fa0" aria-label="Purple"></button><button type="button" class="sw" data-c="#e8710a" style="background:#e8710a" aria-label="Orange"></button><button type="button" class="sw" data-c="#0e8a8a" style="background:#0e8a8a" aria-label="Teal"></button><button type="button" class="sw" data-c="#b8860b" style="background:#b8860b" aria-label="Gold"></button><button type="button" class="sw" data-c="#d63384" style="background:#d63384" aria-label="Pink"></button><button type="button" class="sw" data-c="#1b1b1f" style="background:#1b1b1f" aria-label="Black"></button><input id="idColor" type="color" value="#1459a8" aria-label="Custom color"></div><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="idLogoCol">Use logo colour</button></div></div><div class="field full"><label for="idUse2"><input type="checkbox" id="idUse2"> Accent layer colour (second colour)</label><div class="id-sw"><input id="idColor2" type="color" value="#d4a017" aria-label="Accent layer colour"><button type="button" class="btn" id="idSwap">Swap colours</button></div></div><div class="field"><label for="idFont">Card font</label><select id="idFont"><option>Default</option><option>Arial / Helvetica</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Times New Roman</option><option>Georgia</option><option>Palatino</option><option>Courier New</option><option>Impact (bold)</option><option>Urdu - Naskh</option><option>Urdu - Nastaleeq</option></select></div><div class="field"><label for="idFontSize">Text size: <b id="idFsVal">100%</b></label><input id="idFontSize" type="range" min="75" max="130" step="5" value="100"></div><div class="field full"><label for="idAddr">Back side: address</label><input id="idAddr" placeholder="School address"></div><div class="field full"><label for="idBack">Back side: note</label><textarea id="idBack" placeholder="If found, please return this card to the school."></textarea></div>${field("Back side: signature title","idSign","e.g. Principal")}</div><div class="actions">${btn("Update card","id=\"idUpdate\"","primary")}${btn("Print / Save PDF","id=\"printBtn\"")}${btn("Save project","id=\"idSave\"")}</div></section><section class="panel"><h2>Card preview</h2><div id="idPreview" class="preview"></div></section></div>`}
 function timetablePage(){return `${pageHead("Timetable Generator","Build a weekly class timetable and export it as CSV or print it.")}<div class="panel"><div class="form-grid">${field("School / Institution","ttSchool","School name")}${field("Class / Section","ttClass","Class 8 - A")}${selectField("Days","ttDays",["Monday–Friday","Monday–Saturday","Sunday–Thursday"])}</div><div class="actions">${btn("Create timetable","id=\"ttBuild\"","primary")}${btn("Download CSV","id=\"ttCsv\"")}${btn("Print timetable","id=\"printBtn\"")}${btn("Save project","id=\"ttSave\"")}</div><div id="ttOutput" class="table-wrap" style="margin-top:20px"></div></div>`}
 function logoPage(){return `${pageHead("Logo Maker","Create a clean, editable SVG logo. This is a template-based editor; AI image generation is not configured.")}<div class="two-col"><section class="panel"><div class="form-grid">${field("Brand name","logoName","Mohsin Tools","text","Mohsin Tools")}${field("Tagline","logoTag","Learn. Create. Achieve.","text","Learn. Create. Achieve.")}${selectField("Style","logoStyle",["Modern","Education","Minimal","Geometric","Corporate"])}${field("Logo color","logoColor","","color","#246bfe")}</div><div class="actions">${btn("Generate logo","id=\"logoUpdate\"","primary")}${btn("Download SVG","id=\"logoSvg\"")}${btn("Download PNG","id=\"logoPng\"")}${btn("Print","id=\"printBtn\"")}${btn("Save project","id=\"logoSave\"")}</div></section><section class="panel"><h2>Logo preview</h2><div id="logoPreview" class="logo-preview"></div></section></div>`}
 function paperPage(){return `${pageHead("Exam Paper Generator","Generate an editable sample paper with class-appropriate question styles.")}<div class="notice">This creates a generic sample paper. It does not claim to follow a specific board, textbook, or syllabus unless you provide and verify that content.</div><div class="two-col"><section class="panel"><div class="form-grid">${field("School name","pSchool","School name")}${selectField("Class / Grade","pClass",["Nursery","KG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12","College","University"])}${selectField("Subject","pSubject",["Urdu","English","Mathematics","Science","General Knowledge","Islamiyat","Computer Science","Biology","Physics","Chemistry"])}${selectField("Language","pLang",["English","Urdu","Pashto"])}${selectField("Exam type","pType",["Class Test","Monthly Test","Mid-Term","Final Exam","Annual Exam"])}${field("Total marks","pMarks","50","number","50")}${field("Duration","pDuration","1 hour","text","1 hour")}${field("Chapter / topic","pTopic","Enter chapter or topic")}</div><div class="actions">${btn("Generate paper","id=\"paperGenerate\"","primary")}${btn("Print / Save PDF","id=\"printBtn\"")}${btn("Save project","id=\"paperSave\"")}</div></section><section class="panel"><h2>Paper preview</h2><div id="paperPreview" class="preview"><div class="empty">Complete the form and generate a sample paper.</div></div></section></div>`}
@@ -1779,43 +1779,77 @@ function drawDMC(s){const L=D.set,ur=L.lang==="ur",X=LB[L.lang]||LB.en,c1=L.c1,c
  const mx=(x,w=0)=>ur?W-x-w:x,al=a=>ur?(a==="left"?"right":a==="right"?"left":a):a;
  const tx=(t,x,y,sz,o={})=>{t=String(t);const fn=z=>`${o.b?"700 ":""}${z}px ${o.f||fam}`;c.font=fn(sz);if(o.w)while(c.measureText(t).width>o.w&&sz>12){sz--;c.font=fn(sz)}c.fillStyle=o.col||"#111827";c.direction=AR.test(t)?"rtl":"ltr";c.textAlign=al(o.al||"left");c.textBaseline="middle";c.fillText(t,x,y)};
  const rr=(x,y,w,hh,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+hh,r);c.arcTo(x+w,y+hh,x,y+hh,r);c.arcTo(x,y+hh,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ const hx=h=>{h=/^#[0-9a-f]{6}$/i.test(h)?h:"#1e3a8a";return[1,3,5].map(i=>parseInt(h.substr(i,2),16))},mix=(a,b,t)=>{const A=hx(a),B=hx(b);return"#"+A.map((v,i)=>("0"+Math.round(v+(B[i]-v)*t).toString(16)).slice(-2)).join("")};
+ const d1=mix(c1,"#000000",.38),lt1=mix(c1,"#ffffff",.94),lt2=mix(c2,"#ffffff",.82);
  c.fillStyle="#fff";c.fillRect(0,0,W,H);
- c.strokeStyle=c1;c.lineWidth=10;c.strokeRect(36,36,W-72,H-72);c.strokeStyle=c2;c.lineWidth=3;c.strokeRect(54,54,W-108,H-108);
- if(LOGO){c.globalAlpha=.05;const k=620/Math.max(LOGO.width,LOGO.height);c.drawImage(LOGO,W/2-LOGO.width*k/2,H/2-LOGO.height*k/2,LOGO.width*k,LOGO.height*k);c.globalAlpha=1}
- /* header */
- const lx=mx(100,150);if(LOGO){const k=150/Math.max(LOGO.width,LOGO.height);c.drawImage(LOGO,lx+(150-LOGO.width*k)/2,100+(150-LOGO.height*k)/2,LOGO.width*k,LOGO.height*k)}
- else{c.beginPath();c.arc(lx+75,175,72,0,7);c.fillStyle=c1;c.fill();c.lineWidth=6;c.strokeStyle=c2;c.stroke();tx((L.school.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("")||"S").toUpperCase(),lx+75,177,52,{b:1,col:"#fff",al:"center",f:FH})}
- tx(L.school||"School Name",W/2,140,54,{b:1,col:c1,al:"center",w:700,f:FH});tx(L.addr,W/2,196,26,{col:"#475569",al:"center",w:700});tx(`${X.session}: ${L.session}`,W/2,238,28,{b:1,col:"#334155",al:"center",w:700});
- const g=c.createLinearGradient(220,0,W-220,0);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;rr(220,296,W-440,76,38);c.fill();
- const ttl=ur&&L.title===DT?LB.ur.title:L.title;tx(ur?ttl:ttl.toUpperCase(),W/2,335,36,{b:1,col:"#fff",al:"center",w:W-520});tx(L.exam,W/2,414,32,{b:1,col:c1,al:"center",w:W-300});
- /* student info */
- c.fillStyle="#f8fafc";rr(100,452,1040,236,18);c.fill();c.strokeStyle="#cbd5e1";c.lineWidth=2;c.stroke();
- [[X.name,s.name],[X.father,s.father],[X.roll,s.roll],[X.reg,s.reg],[X.cls,s.cls],[X.sec,s.sec]].forEach((p,k)=>{const cl=mx(124+(k%2)*528,488),ry=468+Math.floor(k/2)*70,ax=ur?cl+488:cl;
-  tx(p[0],ax,ry+12,20,{col:"#64748b",w:488});tx(p[1]||"—",ax,ry+40,28,{b:1,w:488});c.strokeStyle="#cbd5e1";c.lineWidth=1.5;c.beginPath();c.moveTo(cl,ry+58);c.lineTo(cl+488,ry+58);c.stroke()});
- /* marks table */
- const cols=[{w:70},{w:450},{w:160},{w:190},{w:170}];let cx=0;cols.forEach(o=>{o.x=ur?W-100-cx-o.w:100+cx;cx+=o.w});
- const n=R.subs.length,rh=Math.min(58,Math.floor(460/(n+1))),fz=Math.max(17,Math.min(28,Math.round(rh*.5))),ty=724;
- c.fillStyle=c1;rr(100,ty,1040,64,12);c.fill();
- [X.no,X.sub,X.max,X.obt,X.gr].forEach((t,i)=>tx(t,cols[i].x+cols[i].w/2,ty+32,24,{b:1,col:"#fff",al:"center",w:cols[i].w-12}));
- R.subs.forEach((u,i)=>{const y=ty+64+i*rh;if(i%2===0){c.fillStyle="#eef4ff";c.fillRect(100,y,1040,rh)}const cy=y+rh/2,nm=ur&&US[u.n.trim().toLowerCase()]||u.n,col=u.fl?"#dc2626":"#111827";
-  tx(i+1,cols[0].x+35,cy,fz,{al:"center"});tx(nm,ur?cols[1].x+cols[1].w-16:cols[1].x+16,cy,fz,{b:1,w:cols[1].w-32,al:"left"});tx(f(u.m),cols[2].x+80,cy,fz,{al:"center"});tx(f(u.o),cols[3].x+95,cy,fz,{b:1,al:"center",col});tx(u.g,cols[4].x+85,cy,fz,{b:1,al:"center",col})});
- const ey=ty+64+n*rh;c.fillStyle=c2+"33";c.fillRect(100,ey,1040,rh+4);const cy=ey+rh/2+2;
- tx(X.total,ur?cols[1].x+cols[1].w-16:cols[1].x+16,cy,fz,{b:1,col:c1,al:"left"});tx(f(R.T),cols[2].x+80,cy,fz,{b:1,al:"center"});tx(f(R.O),cols[3].x+95,cy,fz,{b:1,al:"center"});tx(R.g,cols[4].x+85,cy,fz,{b:1,al:"center"});
- c.strokeStyle=c1;c.lineWidth=2.5;c.strokeRect(100,ty,1040,ey+rh+4-ty);c.lineWidth=1;c.strokeStyle="#cbd5e1";cols.slice(1).forEach(o=>{const x=ur?o.x+o.w:o.x;c.beginPath();c.moveTo(x,ty+64);c.lineTo(x,ey+rh+4);c.stroke()});
- /* summary tiles */
- const sy=ey+rh+40,tw=(1040-4*12)/5;
- [[X.max,f(R.T)],[X.obt,f(R.O)],[X.pct,f(R.pct)+"%"],[X.grade,R.g],[X.result,R.pass?X.pass:X.fail]].forEach((p,i)=>{const x=mx(100+i*(tw+12),tw),last=i===4;
-  c.fillStyle=last?(R.pass?"#16a34a":"#dc2626"):"#f8fafc";rr(x,sy,tw,116,16);c.fill();if(!last){c.strokeStyle=c2;c.lineWidth=2.5;c.stroke()}
-  tx(p[0],x+tw/2,sy+30,21,{col:last?"#fff":"#64748b",al:"center",w:tw-16});tx(p[1],x+tw/2,sy+74,i===3||last?44:38,{b:1,col:last?"#fff":c1,al:"center",w:tw-16})});
- /* grading legend */
- const lg=gl().map(x=>`${x.g} ≥ ${x.min}%`).join("   |   "),pc=`${X.pc}: ≥ ${D.passAll}% ${X.ov}${D.reqSub?` + ≥ ${D.passSub}% ${X.each}`:""}`;
- tx(`${X.grading}:  ${lg}`,W/2,sy+152,19,{col:"#64748b",al:"center",w:1040});tx(pc,W/2,sy+180,19,{col:"#64748b",al:"center",w:1040});
- /* signatures, stamp, date */
- const lab=(v,d,u)=>ur&&v===d?u:v,sl=H-250;c.strokeStyle="#334155";c.lineWidth=2;
- [[120,lab(L.tName,"Class Teacher",X.teacher)],[W-380,lab(L.pName,"Principal",X.principal)]].forEach((p,i)=>{const x=mx(p[0],260);c.beginPath();c.moveTo(x,sl);c.lineTo(x+260,sl);c.stroke();tx(p[1],x+130,sl+28,24,{b:1,al:"center",w:260})});
- c.setLineDash([9,9]);c.strokeStyle="#94a3b8";c.lineWidth=3;c.beginPath();c.arc(W/2,sl-30,80,0,7);c.stroke();c.setLineDash([]);tx(X.stamp,W/2,sl-30,20,{col:"#94a3b8",al:"center",w:130});
- if(L.date)tx(`${X.date}: ${L.date}`,mx(110),H-150,22,{col:"#334155",w:420,al:"left"});tx(X.foot,W/2,H-100,18,{col:"#94a3b8",al:"center",w:900});
+ if(LOGO){c.globalAlpha=.05;const k=640/Math.max(LOGO.width,LOGO.height);c.drawImage(LOGO,W/2-LOGO.width*k/2,H/2-LOGO.height*k/2+60,LOGO.width*k,LOGO.height*k);c.globalAlpha=1}
+ /* ---- header band with curved edge ---- */
+ const hg=c.createLinearGradient(0,0,W,260);hg.addColorStop(0,d1);hg.addColorStop(.55,c1);hg.addColorStop(1,mix(c1,c2,.6));
+ c.fillStyle=hg;c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,196);c.quadraticCurveTo(W/2,262,0,196);c.closePath();c.fill();
+ c.strokeStyle=c2;c.lineWidth=8;c.beginPath();c.moveTo(0,208);c.quadraticCurveTo(W/2,274,W,208);c.stroke();
+ c.globalAlpha=.09;c.fillStyle="#fff";c.beginPath();c.arc(W-110,30,170,0,7);c.fill();c.beginPath();c.arc(170,230,130,0,7);c.fill();c.globalAlpha=1;
+ /* logo plate */
+ const lcx=ur?W-160:160,lcy=104;c.save();c.shadowColor="rgba(0,0,0,.28)";c.shadowBlur=18;c.shadowOffsetY=6;c.fillStyle="#fff";c.beginPath();c.arc(lcx,lcy,76,0,7);c.fill();c.restore();
+ c.lineWidth=5;c.strokeStyle=c2;c.beginPath();c.arc(lcx,lcy,76,0,7);c.stroke();
+ if(LOGO){const k=104/Math.max(LOGO.width,LOGO.height);c.drawImage(LOGO,lcx-LOGO.width*k/2,lcy-LOGO.height*k/2,LOGO.width*k,LOGO.height*k)}
+ else tx((L.school.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("")||"S").toUpperCase(),lcx,lcy+2,50,{b:1,col:c1,al:"center",f:FH});
+ const hcx=ur?W/2-60:W/2+60;
+ tx(L.school||"School Name",hcx,92,50,{b:1,col:"#fff",al:"center",w:800,f:FH});
+ tx(L.addr,hcx,142,25,{col:"rgba(255,255,255,.88)",al:"center",w:800});
+ tx(`${X.session}: ${L.session}`,hcx,180,24,{b:1,col:"#fff",al:"center",w:800});
+ /* ---- title ribbon ---- */
+ c.save();c.shadowColor="rgba(15,23,42,.22)";c.shadowBlur=20;c.shadowOffsetY=8;c.fillStyle="#fff";rr(210,262,W-420,72,36);c.fill();c.restore();
+ c.strokeStyle=c2;c.lineWidth=4;rr(210,262,W-420,72,36);c.stroke();
+ const ttl=ur&&L.title===DT?LB.ur.title:L.title;tx(ur?ttl:ttl.toUpperCase(),W/2,299,34,{b:1,col:c1,al:"center",w:W-520});
+ c.font=`700 30px ${fam}`;const ew=Math.min(c.measureText(L.exam||"").width,W-420);tx(L.exam,W/2,374,30,{b:1,col:"#334155",al:"center",w:W-420});
+ c.strokeStyle=c2;c.lineWidth=3;[[W/2-ew/2-30,-1],[W/2+ew/2+30,1]].forEach(p=>{c.beginPath();c.moveTo(p[0],374);c.lineTo(p[0]+p[1]*110,374);c.stroke()});
+ /* ---- student card ---- */
+ c.fillStyle=lt1;rr(100,408,1040,214,18);c.fill();c.strokeStyle=mix(c1,"#ffffff",.78);c.lineWidth=2;c.stroke();
+ c.fillStyle=c2;rr(ur?1130:100,408,10,214,5);c.fill();
+ [[X.name,s.name],[X.father,s.father],[X.roll,s.roll],[X.reg,s.reg],[X.cls,s.cls],[X.sec,s.sec]].forEach((p,k)=>{const cl=mx(134+(k%2)*520,470),ry=424+Math.floor(k/2)*66,ax=ur?cl+470:cl;
+  tx(ur?p[0]:String(p[0]).toUpperCase(),ax,ry+12,17,{b:1,col:c2===c1?"#64748b":mix(c1,"#64748b",.5),w:470});tx(p[1]||"—",ax,ry+40,27,{b:1,col:"#0f172a",w:470});c.strokeStyle="#d5deea";c.lineWidth=1.5;c.beginPath();c.moveTo(cl,ry+56);c.lineTo(cl+470,ry+56);c.stroke()});
+ /* ---- marks table ---- */
+ const cols=[{w:64},{w:372},{w:150},{w:160},{w:150},{w:144}];let cx=0;cols.forEach(o=>{o.x=ur?W-100-cx-o.w:100+cx;cx+=o.w});
+ const n=R.subs.length,hh=60,rh=Math.min(56,Math.floor(440/(n+1))),fz=Math.max(16,Math.min(27,Math.round(rh*.5))),ty=650;
+ const tg=c.createLinearGradient(100,0,1140,0);tg.addColorStop(0,c1);tg.addColorStop(1,d1);c.fillStyle=tg;
+ c.beginPath();c.moveTo(114,ty);c.lineTo(1126,ty);c.arcTo(1140,ty,1140,ty+14,14);c.lineTo(1140,ty+hh);c.lineTo(100,ty+hh);c.lineTo(100,ty+14);c.arcTo(100,ty,114,ty,14);c.closePath();c.fill();
+ [X.no,X.sub,X.max,X.obt,"%",X.gr].forEach((t,i)=>tx(t,cols[i].x+cols[i].w/2,ty+hh/2,22,{b:1,col:"#fff",al:"center",w:cols[i].w-12}));
+ const gcol=g=>{const L2=gl(),i=L2.findIndex(x=>x.g===g);if(i<0)return"#64748b";const r=i/Math.max(1,L2.length-1);return g===L2[L2.length-1].g?"#dc2626":r<.3?"#16a34a":r<.55?"#2563eb":r<.8?"#d97706":"#ea580c"};
+ const chip=(g,x,y,w,hgt,fs)=>{c.fillStyle=gcol(g);rr(x-w/2,y-hgt/2,w,hgt,hgt/2);c.fill();tx(g,x,y+1,fs,{b:1,col:"#fff",al:"center"})};
+ R.subs.forEach((u,i)=>{const y=ty+hh+i*rh,cy=y+rh/2,nm=ur&&US[u.n.trim().toLowerCase()]||u.n,col=u.fl?"#dc2626":"#0f172a",pp=u.m?u.o/u.m*100:0;
+  c.fillStyle=u.fl?"#fef2f2":(i%2===0?lt1:"#fff");c.fillRect(100,y,1040,rh);
+  c.strokeStyle="#e2e8f0";c.lineWidth=1;c.beginPath();c.moveTo(100,y+rh);c.lineTo(1140,y+rh);c.stroke();
+  tx(i+1,cols[0].x+cols[0].w/2,cy,fz,{al:"center",col:"#64748b"});tx(nm,ur?cols[1].x+cols[1].w-18:cols[1].x+18,cy,fz,{b:1,w:cols[1].w-36,al:"left",col:"#0f172a"});
+  tx(f(u.m),cols[2].x+cols[2].w/2,cy,fz,{al:"center",col:"#334155"});tx(f(u.o),cols[3].x+cols[3].w/2,cy,fz,{b:1,al:"center",col});tx(f(pp)+"%",cols[4].x+cols[4].w/2,cy,fz,{al:"center",col:u.fl?"#dc2626":"#334155"});
+  chip(u.g,cols[5].x+cols[5].w/2,cy,Math.min(84,cols[5].w-30),Math.min(36,rh-12),Math.max(15,fz-2))});
+ const ey=ty+hh+n*rh,tr=rh+6,tcy=ey+tr/2;
+ const tg2=c.createLinearGradient(100,0,1140,0);tg2.addColorStop(0,lt2);tg2.addColorStop(1,mix(c1,"#ffffff",.85));c.fillStyle=tg2;
+ c.beginPath();c.moveTo(100,ey);c.lineTo(1140,ey);c.lineTo(1140,ey+tr-14);c.arcTo(1140,ey+tr,1126,ey+tr,14);c.lineTo(114,ey+tr);c.arcTo(100,ey+tr,100,ey+tr-14,14);c.closePath();c.fill();
+ c.strokeStyle=c1;c.lineWidth=2;c.beginPath();c.moveTo(100,ey);c.lineTo(1140,ey);c.stroke();
+ tx(X.total,ur?cols[1].x+cols[1].w-18:cols[1].x+18,tcy,fz,{b:1,col:c1,al:"left"});tx(f(R.T),cols[2].x+cols[2].w/2,tcy,fz,{b:1,al:"center"});tx(f(R.O),cols[3].x+cols[3].w/2,tcy,fz,{b:1,al:"center"});tx(f(R.pct)+"%",cols[4].x+cols[4].w/2,tcy,fz,{b:1,al:"center"});chip(R.g,cols[5].x+cols[5].w/2,tcy,Math.min(84,cols[5].w-30),Math.min(36,rh-12),Math.max(15,fz-2));
+ c.lineWidth=2.5;c.strokeStyle=c1;rr(100,ty,1040,ey+tr-ty,14);c.stroke();
+ c.lineWidth=1;c.strokeStyle="#dbe4ef";cols.slice(1).forEach(o=>{const x=ur?o.x+o.w:o.x;c.beginPath();c.moveTo(x,ty+hh);c.lineTo(x,ey+tr);c.stroke()});
+ /* ---- summary tiles ---- */
+ const sy=ey+tr+34,tw=(1040-4*14)/5,th=112;
+ [[X.max,f(R.T)],[X.obt,f(R.O)],[X.pct,f(R.pct)+"%"],[X.grade,R.g],[X.result,R.pass?X.pass:X.fail]].forEach((p,i)=>{const x=mx(100+i*(tw+14),tw),last=i===4;
+  c.save();c.shadowColor="rgba(15,23,42,.12)";c.shadowBlur=14;c.shadowOffsetY=4;c.fillStyle=last?(R.pass?"#15803d":"#b91c1c"):"#fff";rr(x,sy,tw,th,16);c.fill();c.restore();
+  if(!last){c.strokeStyle="#e2e8f0";c.lineWidth=1.5;rr(x,sy,tw,th,16);c.stroke();c.fillStyle=c2;c.save();rr(x,sy,tw,th,16);c.clip();c.fillRect(x,sy,tw,7);c.restore()}
+  tx(p[0],x+tw/2,sy+34,20,{col:last?"rgba(255,255,255,.9)":"#64748b",al:"center",w:tw-16});tx(p[1],x+tw/2,sy+76,i===3||last?42:36,{b:1,col:last?"#fff":c1,al:"center",w:tw-18})});
+ /* ---- grading, criteria, remarks ---- */
+ const lg=gl().map(x=>`${x.g} ≥ ${x.min}%`).join("    |    "),pc=`${X.pc}: ≥ ${D.passAll}% ${X.ov}${D.reqSub?` + ≥ ${D.passSub}% ${X.each}`:""}`,ly=sy+th+32;
+ tx(`${X.grading}:   ${lg}`,W/2,ly,18,{col:"#64748b",al:"center",w:1040});tx(pc,W/2,ly+28,18,{col:"#64748b",al:"center",w:1040});
+ const P=R.pct,RM=ur?(!R.pass?"ناکام۔ خصوصی توجہ اور مزید محنت کی ضرورت ہے۔":P>=80?"شاندار کارکردگی۔ اسی طرح محنت جاری رکھیں!":P>=70?"بہت عمدہ نتیجہ۔ شاباش!":P>=60?"اچھی کوشش۔":P>=50?"اچھا۔ مزید مشق سے بہتری ممکن ہے۔":"تسلی بخش۔ مزید محنت درکار ہے۔"):(!R.pass?"Not promoted. Needs serious attention and extra support.":P>=80?"Outstanding performance. Keep it up!":P>=70?"Excellent result. Well done!":P>=60?"Very good effort.":P>=50?"Good. Can improve further with more practice.":"Satisfactory. More hard work is needed.");
+ const ry=ly+60;c.fillStyle=lt1;rr(100,ry,1040,62,14);c.fill();c.fillStyle=R.pass?"#16a34a":"#dc2626";rr(ur?1130:100,ry,10,62,5);c.fill();
+ tx(`${ur?"ریمارکس":"Remarks"}:  ${RM}`,mx(132,976),ry+31,24,{col:"#0f172a",w:960,al:"left"});
+ /* ---- signatures, stamp, footer ---- */
+ const sl=H-176,lab=(v,d,u)=>ur&&v===d?u:v;c.strokeStyle="#334155";c.lineWidth=2;
+ [[120,lab(L.tName,"Class Teacher",X.teacher)],[W-400,lab(L.pName,"Principal",X.principal)]].forEach(p=>{const x=mx(p[0],280);c.beginPath();c.moveTo(x,sl);c.lineTo(x+280,sl);c.stroke();tx(p[1],x+140,sl+28,23,{b:1,al:"center",w:280,col:"#0f172a"})});
+ c.setLineDash([8,8]);c.strokeStyle="#94a3b8";c.lineWidth=3;c.beginPath();c.arc(W/2,sl-34,58,0,7);c.stroke();c.setLineDash([]);tx(X.stamp,W/2,sl-34,18,{col:"#94a3b8",al:"center",w:96});
+ if(L.date)tx(`${X.date}: ${L.date}`,mx(120),sl+78,21,{col:"#475569",w:520,al:"left"});
+ const fg=c.createLinearGradient(0,0,W,0);fg.addColorStop(0,d1);fg.addColorStop(.6,c1);fg.addColorStop(1,c2);c.fillStyle=fg;c.fillRect(0,H-62,W,62);c.fillStyle=c2;c.fillRect(0,H-68,W,6);
+ tx(X.foot,W/2,H-30,19,{col:"rgba(255,255,255,.92)",al:"center",w:960});
  return cv}
+
 /* ---------- PDF (JPEG page images, so Urdu shaping is exact) ---------- */
 function mkPdf(pages){const en=new TextEncoder(),parts=[],off=[];let len=0;const add=b=>{const u=typeof b==="string"?en.encode(b):b;parts.push(u);len+=u.length},obj=(n,b)=>{off[n]=len;add(`${n} 0 obj\n${b}\nendobj\n`)},N=2+3*pages.length;
  add("%PDF-1.4\n");add(new Uint8Array([37,0xE2,0xE3,0xCF,0xD3,10]));obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>`${3+i*3} 0 R`).join(" ")}]>>`);
@@ -3460,6 +3494,107 @@ html.glass .pc-back{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
    if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;var b=D.getElementById("mtInstall");if(b&&!D.getElementById("mtInstallBox"))b.remove()}).catch(function(){})}
    else openHelp()}});
  if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",show);else show();
+})();
+</script>
+<style id="idsheet-css">
+#idSheetPanel .idsh-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#idSheetPanel .idsh-chip{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border:1px solid var(--line,#8884);border-radius:99px;font-size:14px}
+#idSheetPanel .idsh-chip button{border:0;background:#dc262622;color:#dc2626;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1}
+.idsh-wrap{overflow:hidden;border:1px solid var(--line,#8884);border-radius:12px;background:#cbd5e1;padding:10px}
+.idsh-page{width:210mm;height:297mm;padding:9mm 9.5mm;box-sizing:border-box;background:#fff;display:flex;flex-direction:column;gap:4mm;align-items:center;overflow:hidden;margin:0 auto 10px}
+.idsh-set{display:flex;gap:4mm;justify-content:center;align-items:flex-start}
+.idsh-set .idcard.idc2{box-shadow:0 0 0 .2mm #94a3b8!important;flex:none}
+.idsh-empty{padding:18px;text-align:center;color:#64748b}
+@media print{
+ .idsh-wrap{border:0;background:#fff;padding:0;overflow:visible}
+ .idsh-wrap .idsh-inner{zoom:1!important;transform:none!important}
+ .idsh-page{margin:0!important;page-break-after:always;break-after:page;box-shadow:none}
+ .idsh-page:last-child{page-break-after:auto;break-after:auto}
+ body.pf-full{padding:0!important}
+}
+</style>
+<script id="idsheet-js">
+(function(){
+ var D=document,KEY="mt_id_sheet",sheet=[];
+ try{sheet=JSON.parse(localStorage.getItem(KEY)||"[]")||[]}catch(e){sheet=[]}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(sheet))}catch(e){try{toast("Sheet is too big to save in this browser, but it still works until you close the page.")}catch(x){}}}
+ function val(id){var e=D.getElementById(id);return e?(e.value||"").trim():""}
+ function cur(){
+  var teacher=(val("idType")||"").indexOf("Teacher")===0,dz=val("idDesign")||"Modern Professional",v=idCardV2(function(i){return val(i)},teacher,dz);
+  return {n:val("idName")||(teacher?"Teacher":"Student"),c:val("idClass"),d:dz,f:v.front,b:v.back,p:/Portrait/.test(dz)}}
+ function add(){
+  if(!D.getElementById("idPreview"))return false;var c=cur();
+  if(!val("idName")){try{toast("Please enter the name first.")}catch(e){}return false}
+  sheet.push(c);save();draw();try{toast("Card added to the A4 sheet ("+sheet.length+")")}catch(e){}return true}
+ function nextRoll(r){var m=/^(\D*)(\d+)(\D*)$/.exec(r||"");if(!m)return r;var n=String(+m[2]+1);while(n.length<m[2].length)n="0"+n;return m[1]+n+m[3]}
+ function clearForNext(){
+  ["idName","idFather"].forEach(function(i){var e=D.getElementById(i);if(e)e.value=""});
+  var r=D.getElementById("idRoll");if(r)r.value=nextRoll(r.value);
+  try{idPhotoData=""}catch(e){}var ph=D.getElementById("idPhoto");if(ph)ph.value="";
+  try{updateID()}catch(e){}
+  var n=D.getElementById("idName");if(n)n.focus()}
+ function pages(){
+  var P=[],cur=[],h=0,max=279;
+  sheet.forEach(function(c){var ch=c.p?85.6:54;if(cur.length&&h+ch+4>max){P.push(cur);cur=[];h=0}cur.push(c);h+=ch+(cur.length>1?4:0)});
+  if(cur.length)P.push(cur);return P}
+ function draw(){
+  var cnt=D.getElementById("idSheetCount");if(cnt)cnt.textContent=sheet.length;
+  var l=D.getElementById("idSheetList");
+  if(l)l.innerHTML=sheet.map(function(c,i){return '<span class="idsh-chip"><span>'+(i+1)+'. '+escapeHtml(c.n)+(c.c?' · '+escapeHtml(c.c):'')+'</span><button type="button" data-idsh="rm" data-i="'+i+'" aria-label="Remove card">✕</button></span>'}).join("");
+  var pv=D.getElementById("idSheetPrev");if(!pv)return;
+  if(!sheet.length){pv.innerHTML='<div class="idsh-empty">No cards on the sheet yet. Fill in a card above and press "Add to A4 sheet".</div>';return}
+  var pg=pages();
+  pv.innerHTML='<div class="idsh-inner" style="transform-origin:0 0;width:210mm">'+pg.map(function(P){return '<div class="idsh-page">'+P.map(function(c){return '<div class="idsh-set">'+c.f+c.b+'</div>'}).join("")+'</div>'}).join("")+'</div>';
+  fit()}
+ function fit(){
+  var w=D.querySelector(".idsh-wrap"),i=D.querySelector(".idsh-inner");if(!w||!i)return;
+  var avail=w.clientWidth-20,full=i.offsetWidth||794,k=Math.min(1,avail/full);
+  i.style.zoom=k;}
+ function inject(){
+  var pv=D.getElementById("idPreview");if(!pv||D.getElementById("idSheetPanel"))return;
+  var sec=pv.closest("section");if(!sec)return;
+  var p=D.createElement("section");p.className="panel";p.id="idSheetPanel";p.style.marginTop="18px";
+  p.innerHTML='<h2>A4 sheet (<span id="idSheetCount">0</span> cards)</h2><p class="sub">Make one card, press <b>Add to A4 sheet</b>, then change the details for the next card. Each A4 page holds 4 cards (front and back). More cards go on the next page.</p>'+
+  '<div class="actions"><button type="button" class="btn primary" data-idsh="add">➕ Add this card to the A4 sheet</button><button type="button" class="btn" data-idsh="addnext">➕ Add and start the next card</button></div>'+
+  '<div id="idSheetList" class="idsh-list"></div>'+
+  '<div class="actions"><button type="button" class="btn primary" data-idsh="print">🖨 Print A4 sheet</button><button type="button" class="btn danger" data-idsh="clear">Clear sheet</button></div>'+
+  '<h3 style="margin:14px 0 6px;font-size:15px">Sheet preview</h3><div class="idsh-wrap"><div id="idSheetPrev"></div></div><p class="muted" style="font-size:13px;margin-top:8px">Print at 100% / “Actual size” (not “Fit to page”), then cut along the dashed lines.</p>';
+  sec.parentNode.insertBefore(p,sec.nextSibling);draw()}
+ D.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-idsh]");if(!b)return;var a=b.dataset.idsh;
+  if(a==="add")add();
+  else if(a==="addnext"){if(add())clearForNext()}
+  else if(a==="rm"){sheet.splice(+b.dataset.i,1);save();draw()}
+  else if(a==="clear"){if(sheet.length&&!confirm("Remove all cards from the A4 sheet?"))return;sheet=[];save();draw()}
+  else if(a==="print"){if(!sheet.length){try{toast("Add at least one card to the sheet first.")}catch(x){}return}window.__pfSel="#idSheetPrev";window.print()}});
+ var q=false,c=D.getElementById("content");
+ new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;inject()})}).observe(D.body,{childList:true,subtree:true});
+ window.addEventListener("resize",fit);inject();
+})();
+</script>
+<style id="printfocus-css">
+@media print{
+ body.pf-on .pf-hide{display:none!important}
+ body.pf-on .pf-path{display:block!important;position:static!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;overflow:visible!important;transform:none!important;filter:none!important;grid-template-columns:none!important}
+ body.pf-on .pf-target{display:block!important;position:static!important;margin:0 auto!important;box-shadow:none!important;border:0!important}
+ body.pf-on .idcap,body.pf-on .no-print{display:none!important}
+}
+</style>
+<script id="printfocus-js">
+(function(){
+ var D=document,B=D.body;
+ var MAP={idcard:"#idPreview",paper:"#paperPreview",timetable:"#ttOutput",logo:"#logoPreview",certificate:"#cePreview",grades:"#mkAward"};
+ function clear(){[].forEach.call(D.querySelectorAll(".pf-hide,.pf-path,.pf-target"),function(e){e.classList.remove("pf-hide","pf-path","pf-target")});B.classList.remove("pf-on","pf-full")}
+ function prepare(sel){
+  clear();sel=sel||MAP[window.currentPage];var t=sel&&D.querySelector(sel);if(!t)return;
+  var n=t;while(n&&n!==B){var p=n.parentNode;if(!p)break;[].forEach.call(p.children,function(s){if(s!==n&&!/^(SCRIPT|STYLE|LINK|META|TEMPLATE)$/.test(s.tagName))s.classList.add("pf-hide")});n.classList.add("pf-path");n=p}
+  t.classList.remove("pf-path");t.classList.add("pf-target");
+  [].forEach.call(D.body.children,function(s){if(s.classList.contains("pf-path")||s.classList.contains("pf-target")||/^(SCRIPT|STYLE|LINK)$/.test(s.tagName))return;s.classList.add("pf-hide")});
+  B.classList.add("pf-on");if(sel==="#idSheetPrev")B.classList.add("pf-full")}
+ var P0=window.print,lastAt=0;
+ window.print=function(){var s=window.__pfSel;window.__pfSel=null;prepare(s);lastAt=Date.now();return P0.apply(window,arguments)};
+ /* browser menu / Ctrl+P: choose the print page for the screen being shown */
+ window.addEventListener("beforeprint",function(){if(Date.now()-lastAt<4000)return;prepare(null)});
 })();
 </script>
 </body></html>
