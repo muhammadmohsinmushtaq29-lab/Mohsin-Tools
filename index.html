@@ -547,9 +547,9 @@ if(id==="countdown")body=`<div class="form-grid">${field("Exam name","examname",
 if(id==="gpa")body=`<div class="notice">Enter each course's grade points and credit hours. This is a simple weighted GPA estimate.</div><div class="form-grid">${field("Grade points (0–4)","points","e.g. 3.7","number")}${field("Credit hours","credits","e.g. 3","number")}</div><div class="actions">${btn("Calculate GPA","id=\"calcAction\"","primary")}</div><div id="calcResult"></div>`;
 return `${pageHead(title,tools.find(t=>t.id===id)?.desc||"")}<div class="panel"><div class="notice">Calculations run in your browser. Check your institution's grading rules before relying on results.</div>${body}<div class="actions no-print">${btn("Print result","id=\"printBtn\"")}${btn("Back to tools","data-goto=\"alltools\"")}</div></div>`;
 }
-let idPhotoData="",idLogoData="",cvPhotoData="";
+let idPhotoData="",idLogoData="",cvPhotoData="",idSignData="";
 function readImg(file,cb){if(!file)return cb("");if(!file.type.startsWith("image/")){alert("Please choose an image file (JPG, PNG or WebP).");return}if(file.size>2e6){alert("The image must be under 2 MB.");return}const r=new FileReader();r.onload=()=>cb(r.result);r.onerror=()=>alert("Could not read this image.");r.readAsDataURL(file)}
-function idPage(){idPhotoData="";idLogoData="";idPhotoFile=null;return `${pageHead("ID Card Designer","Create a printable Student or Teacher / Staff ID card with a front and a back side.")}<div class="two-col"><section class="panel no-print"><div class="form-grid">${selectField("Card type","idType",["Student ID Card","Teacher / Staff ID Card"])}${selectField("Card design","idDesign",["Modern Professional","Corporate Clean","Portrait Premium","Dark Elite"])}${field("School / institution name","idSchool","School / College")}<div class="field"><label for="idLogo">School logo (optional)</label><input id="idLogo" type="file" accept="image/*"></div><div class="field"><label for="idPhoto">Photo (JPG, JPEG or PNG)</label><input id="idPhoto" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"><div class="actions" style="margin-top:8px">${btn("Crop / change background",'id="idCrop"')}</div><small class="muted">Cropped to 160 × 200 px. Background: white, blue or black.</small></div>${field("Student name","idName","Full name")}${field("Father's name","idFather","")}${field("Class","idClass","e.g. Class 8")}${field("Roll number","idRoll","e.g. 021")}${field("Session / validity","idSession","2026–2027")}${field("Back side: Blood group","idBlood","e.g. B+")}${field("Back side: Date of birth","idDob","e.g. 12-03-2012")}${field("Back side: Contact phone","idPhone","03xx xxxxxxx")}${field("Back side: Emergency / guardian phone","idEmerg","03xx xxxxxxx")}<div class="field full"><label for="idColor">Card color</label><div class="id-sw"><button type="button" class="sw" data-c="#1459a8" style="background:#1459a8" aria-label="Blue"></button><button type="button" class="sw" data-c="#0b2a5b" style="background:#0b2a5b" aria-label="Navy"></button><button type="button" class="sw" data-c="#0f7b4d" style="background:#0f7b4d" aria-label="Green"></button><button type="button" class="sw" data-c="#0a5c36" style="background:#0a5c36" aria-label="Dark green"></button><button type="button" class="sw" data-c="#c0262d" style="background:#c0262d" aria-label="Red"></button><button type="button" class="sw" data-c="#7a1230" style="background:#7a1230" aria-label="Maroon"></button><button type="button" class="sw" data-c="#6b2fa0" style="background:#6b2fa0" aria-label="Purple"></button><button type="button" class="sw" data-c="#e8710a" style="background:#e8710a" aria-label="Orange"></button><button type="button" class="sw" data-c="#0e8a8a" style="background:#0e8a8a" aria-label="Teal"></button><button type="button" class="sw" data-c="#b8860b" style="background:#b8860b" aria-label="Gold"></button><button type="button" class="sw" data-c="#d63384" style="background:#d63384" aria-label="Pink"></button><button type="button" class="sw" data-c="#1b1b1f" style="background:#1b1b1f" aria-label="Black"></button><input id="idColor" type="color" value="#1459a8" aria-label="Custom color"></div><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="idLogoCol">Use logo colour</button></div></div><div class="field full"><label for="idUse2"><input type="checkbox" id="idUse2"> Accent layer colour (second colour)</label><div class="id-sw"><input id="idColor2" type="color" value="#d4a017" aria-label="Accent layer colour"><button type="button" class="btn" id="idSwap">Swap colours</button></div></div><div class="field"><label for="idFont">Card font</label><select id="idFont"><option>Default</option><option>Arial / Helvetica</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Times New Roman</option><option>Georgia</option><option>Palatino</option><option>Courier New</option><option>Impact (bold)</option><option>Urdu - Naskh</option><option>Urdu - Nastaleeq</option></select></div><div class="field"><label for="idFontSize">Text size: <b id="idFsVal">100%</b></label><input id="idFontSize" type="range" min="75" max="130" step="5" value="100"></div><div class="field full"><label for="idAddr">Back side: address</label><input id="idAddr" placeholder="School address"></div><div class="field full"><label for="idBack">Back side: note</label><textarea id="idBack" placeholder="If found, please return this card to the school."></textarea></div>${field("Back side: signature title","idSign","e.g. Principal")}</div><div class="actions">${btn("Update card","id=\"idUpdate\"","primary")}${btn("Print / Save PDF","id=\"printBtn\"")}${btn("Save project","id=\"idSave\"")}</div></section><section class="panel"><h2>Card preview</h2><div id="idPreview" class="preview"></div></section></div>`}
+function idPage(){idPhotoData="";idLogoData="";idPhotoFile=null;try{idSignData=localStorage.getItem("mt_id_sign")||""}catch(e){idSignData=""}return `${pageHead("ID Card Designer","Create a printable Student or Teacher / Staff ID card with a front and a back side.")}<div class="two-col"><section class="panel no-print"><div class="form-grid">${selectField("Card type","idType",["Student ID Card","Teacher / Staff ID Card"])}${selectField("Card design","idDesign",["Modern Professional","Corporate Clean","Portrait Premium","Dark Elite","Wave Header","Classic Frame","Portrait Ribbon","Tri-Colour Bold","Purple Service Card"])}${field("School / institution name","idSchool","School / College")}<div class="field"><label for="idLogo">School logo (optional)</label><input id="idLogo" type="file" accept="image/*"></div><div class="field"><label for="idSignFile">Principal signature (optional)</label><input id="idSignFile" type="file" accept="image/*"><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="idSignRm">Remove signature</button></div><small class="muted">Printed on the back of the card above the signature title. Saved on this device, so you only upload it once.</small></div><div class="field"><label for="idPhoto">Photo (JPG, JPEG or PNG)</label><input id="idPhoto" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"><div class="actions" style="margin-top:8px">${btn("Crop / change background",'id="idCrop"')}</div><small class="muted">Cropped to 160 × 200 px. Background: white, blue or black.</small></div>${field("Student name","idName","Full name")}${field("Father's name","idFather","")}${field("Class","idClass","e.g. Class 8")}${field("Roll number","idRoll","e.g. 021")}${field("Session / validity","idSession","2026–2027")}${field("Back side: Blood group","idBlood","e.g. B+")}${field("Back side: Date of birth","idDob","e.g. 12-03-2012")}${field("Back side: Contact phone","idPhone","03xx xxxxxxx")}${field("Back side: Emergency / guardian phone","idEmerg","03xx xxxxxxx")}<div class="field full"><label for="idColor">Card color</label><div class="id-sw"><button type="button" class="sw" data-c="#1459a8" style="background:#1459a8" aria-label="Blue"></button><button type="button" class="sw" data-c="#0b2a5b" style="background:#0b2a5b" aria-label="Navy"></button><button type="button" class="sw" data-c="#0f7b4d" style="background:#0f7b4d" aria-label="Green"></button><button type="button" class="sw" data-c="#0a5c36" style="background:#0a5c36" aria-label="Dark green"></button><button type="button" class="sw" data-c="#c0262d" style="background:#c0262d" aria-label="Red"></button><button type="button" class="sw" data-c="#7a1230" style="background:#7a1230" aria-label="Maroon"></button><button type="button" class="sw" data-c="#6b2fa0" style="background:#6b2fa0" aria-label="Purple"></button><button type="button" class="sw" data-c="#e8710a" style="background:#e8710a" aria-label="Orange"></button><button type="button" class="sw" data-c="#0e8a8a" style="background:#0e8a8a" aria-label="Teal"></button><button type="button" class="sw" data-c="#b8860b" style="background:#b8860b" aria-label="Gold"></button><button type="button" class="sw" data-c="#d63384" style="background:#d63384" aria-label="Pink"></button><button type="button" class="sw" data-c="#1b1b1f" style="background:#1b1b1f" aria-label="Black"></button><input id="idColor" type="color" value="#1459a8" aria-label="Custom color"></div><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="idLogoCol">Use logo colour</button></div></div><div class="field full"><label for="idUse2"><input type="checkbox" id="idUse2"> Accent layer colour (second colour)</label><div class="id-sw"><input id="idColor2" type="color" value="#d4a017" aria-label="Accent layer colour"><button type="button" class="btn" id="idSwap">Swap colours</button></div></div><div class="field full"><label for="idUse3"><input type="checkbox" id="idUse3"> Third colour (taken from the logo)</label><div class="id-sw"><input id="idColor3" type="color" value="#e8710a" aria-label="Third colour"></div></div><div class="field"><label for="idFont">Card font</label><select id="idFont"><option>Default</option><option>Arial / Helvetica</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Times New Roman</option><option>Georgia</option><option>Palatino</option><option>Courier New</option><option>Impact (bold)</option><option>Urdu - Naskh</option><option>Urdu - Nastaleeq</option></select></div><div class="field"><label for="idFontSize">Text size: <b id="idFsVal">100%</b></label><input id="idFontSize" type="range" min="75" max="130" step="5" value="100"></div><div class="field full"><label>Size of each text on the card</label><div class="id-szg"><div class="id-sz"><label for="idSzSch">School name: <b id="idSzSchV">100%</b></label><input id="idSzSch" type="range" min="60" max="170" step="5" value="100"></div><div class="id-sz"><label for="idSzName">Person name: <b id="idSzNameV">100%</b></label><input id="idSzName" type="range" min="60" max="170" step="5" value="100"></div><div class="id-sz"><label for="idSzLab">Field titles (small): <b id="idSzLabV">100%</b></label><input id="idSzLab" type="range" min="60" max="170" step="5" value="100"></div><div class="id-sz"><label for="idSzVal">Field values: <b id="idSzValV">100%</b></label><input id="idSzVal" type="range" min="60" max="170" step="5" value="100"></div><div class="id-sz"><label for="idSzRole">Role tag (STUDENT / STAFF): <b id="idSzRoleV">100%</b></label><input id="idSzRole" type="range" min="60" max="170" step="5" value="100"></div><div class="id-sz"><label for="idSzNote">Back side note: <b id="idSzNoteV">100%</b></label><input id="idSzNote" type="range" min="60" max="170" step="5" value="100"></div><div class="id-sz"><label for="idSzSig">Signature title: <b id="idSzSigV">100%</b></label><input id="idSzSig" type="range" min="60" max="170" step="5" value="100"></div></div><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="idSzReset">Reset all text sizes</button></div></div><div class="field full"><label for="idAddr">Back side: address</label><input id="idAddr" placeholder="School address"></div><div class="field full"><label for="idBack">Back side: note</label><textarea id="idBack" placeholder="If found, please return this card to the school."></textarea></div>${field("Back side: signature title","idSign","e.g. Principal")}</div><div class="actions">${btn("Update card","id=\"idUpdate\"","primary")}${btn("Print / Save PDF","id=\"printBtn\"")}${btn("Save project","id=\"idSave\"")}</div></section><section class="panel"><h2>Card preview</h2><div id="idPreview" class="preview"></div></section></div>`}
 function timetablePage(){return `${pageHead("Timetable Generator","Build a weekly class timetable and export it as CSV or print it.")}<div class="panel"><div class="form-grid">${field("School / Institution","ttSchool","School name")}${field("Class / Section","ttClass","Class 8 - A")}${selectField("Days","ttDays",["Monday–Friday","Monday–Saturday","Sunday–Thursday"])}</div><div class="actions">${btn("Create timetable","id=\"ttBuild\"","primary")}${btn("Download CSV","id=\"ttCsv\"")}${btn("Print timetable","id=\"printBtn\"")}${btn("Save project","id=\"ttSave\"")}</div><div id="ttOutput" class="table-wrap" style="margin-top:20px"></div></div>`}
 function logoPage(){return `${pageHead("Logo Maker","Make a professional logo with your own picture. Pick a layout, colours and font, then download a sharp PNG or SVG.")}<div class="two-col"><section class="panel"><div class="form-grid">${field("Brand / school name","logoName","Mohsin Tools","text","Mohsin Tools")}${field("Tagline","logoTag","Learn. Create. Achieve.","text","Learn. Create. Achieve.")}${selectField("Layout","logoStyle",["Round Badge","Horizontal","Stacked","Shield Crest"])}${selectField("Picture shape","logoShape",["Circle","Rounded square","Hexagon"])}${field("Main colour","logoColor","","color","#1e3a8a")}${field("Accent colour","logoColor2","","color","#d4a017")}${selectField("Font","logoFont",["Default","Arial / Helvetica","Verdana","Trebuchet MS","Times New Roman","Georgia","Palatino","Impact (bold)","Urdu - Naskh","Urdu - Nastaleeq"])}${selectField("Background","logoBg",["Transparent","White","Dark"])}</div><div class="field" style="margin-top:12px"><label for="logoPic">Your picture or emblem (optional)</label><input id="logoPic" type="file" accept="image/*"></div><div class="form-grid"><div class="field"><label for="logoZoom">Zoom: <b id="logoZv">100%</b></label><input id="logoZoom" type="range" min="100" max="250" step="5" value="100"></div><div class="field"><label for="logoX">Move left / right</label><input id="logoX" type="range" min="-100" max="100" value="0"></div><div class="field"><label for="logoY">Move up / down</label><input id="logoY" type="range" min="-100" max="100" value="0"></div></div><div class="actions"><button type="button" class="btn" id="logoMatch">🎨 Match colours to my picture</button><button type="button" class="btn" id="logoRmPic">Remove picture</button></div><div class="actions">${btn("Download PNG","id=\"logoPng\"","primary")}${btn("Download SVG","id=\"logoSvg\"")}${btn("Download round icon (PNG)","id=\"logoIcon\"")}${btn("Print","id=\"printBtn\"")}${btn("Save project","id=\"logoSave\"")}</div><p class="muted" style="font-size:13px;margin-top:8px">Tip: use a clear, well-lit picture. The PNG keeps a transparent background so you can place it on any document.</p></section><section class="panel"><h2>Logo preview</h2><div id="logoPreview" class="logo-preview"></div></section></div>`}
 function paperPage(){return `${pageHead("Exam Paper Generator","Generate an editable sample paper with class-appropriate question styles.")}<div class="notice">This creates a generic sample paper. It does not claim to follow a specific board, textbook, or syllabus unless you provide and verify that content.</div><div class="two-col"><section class="panel"><div class="form-grid">${field("School name","pSchool","School name")}${selectField("Class / Grade","pClass",["Nursery","KG","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","Class 7","Class 8","Class 9","Class 10","Class 11","Class 12","College","University"])}${selectField("Subject","pSubject",["Urdu","English","Mathematics","Science","General Knowledge","Islamiyat","Computer Science","Biology","Physics","Chemistry"])}${selectField("Language","pLang",["English","Urdu","Pashto"])}${selectField("Exam type","pType",["Class Test","Monthly Test","Mid-Term","Final Exam","Annual Exam"])}${field("Total marks","pMarks","50","number","50")}${field("Duration","pDuration","1 hour","text","1 hour")}${field("Chapter / topic","pTopic","Enter chapter or topic")}</div><div class="actions">${btn("Generate paper","id=\"paperGenerate\"","primary")}${btn("Print / Save PDF","id=\"printBtn\"")}${btn("Save project","id=\"paperSave\"")}</div></section><section class="panel"><h2>Paper preview</h2><div id="paperPreview" class="preview"><div class="empty">Complete the form and generate a sample paper.</div></div></section></div>`}
@@ -3100,6 +3100,8 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   if(id==="idLogo"){
    var u=document.getElementById("idUse2"),c2=document.getElementById("idColor2");
    if(u&&c2){if(p.c2){c2.value=p.c2;u.checked=true}else u.checked=false}
+   var u3=document.getElementById("idUse3"),c3=document.getElementById("idColor3");
+   if(u3&&c3){if(p.c3){c3.value=p.c3;u3.checked=true}else u3.checked=false}
    set(document.getElementById("idColor"),p.c1)}
   else if(id==="ceLogo")set(document.getElementById("ceColor"),p.c1);
   else if(id==="dmLogo"){set(document.querySelector('[data-set="c1"]'),p.c1);set(document.querySelector('[data-set="c2"]'),p.c2||mix(p.c1,"#000000",.25))}}
@@ -3126,12 +3128,12 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 .idc2 *{box-sizing:border-box;margin:0;padding:0;font-family:inherit}
 .idc2 .x-logo{width:7.5mm;height:7.5mm;object-fit:contain;background:#fff;border-radius:1.4mm;padding:.6mm;flex:none}
 .idc2 .x-mono{width:7.5mm;height:7.5mm;border-radius:50%;background:var(--s);color:var(--st);font-weight:800;display:grid;place-items:center;font-size:calc(9px*var(--k,1));flex:none}
-.idc2 .x-sch{font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.15;font-size:calc(7.2px*var(--k,1));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
-.idc2 .x-name{font-weight:800;line-height:1.12;font-size:calc(12.5px*var(--k,1));overflow-wrap:anywhere}
-.idc2 .x-lab{text-transform:uppercase;letter-spacing:.07em;font-size:calc(5.1px*var(--k,1));font-weight:700;color:var(--pc);line-height:1.2}
-.idc2 .x-val{font-size:calc(7.6px*var(--k,1));font-weight:700;overflow-wrap:anywhere;line-height:1.2}
-.idc2 .x-pill{display:inline-block;padding:.45mm 2.4mm;border-radius:99px;background:var(--s);color:var(--st);font-weight:800;letter-spacing:.12em;font-size:calc(5.6px*var(--k,1));line-height:1.5}
-.idc2 .x-bar{position:absolute;left:0;right:0;bottom:0;height:1.8mm;background:linear-gradient(90deg,var(--p),var(--s))}
+.idc2 .x-sch{font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.15;font-size:calc(7.2px*var(--kS,var(--k,1)));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
+.idc2 .x-name{font-weight:800;line-height:1.12;font-size:calc(12.5px*var(--kN,var(--k,1)));overflow-wrap:anywhere}
+.idc2 .x-lab{text-transform:uppercase;letter-spacing:.07em;font-size:calc(5.1px*var(--kL,var(--k,1)));font-weight:700;color:var(--pc);line-height:1.2}
+.idc2 .x-val{font-size:calc(7.6px*var(--kV,var(--k,1)));font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.idc2 .x-pill{display:inline-block;padding:.45mm 2.4mm;border-radius:99px;background:var(--s);color:var(--st);font-weight:800;letter-spacing:.12em;font-size:calc(5.6px*var(--kR,var(--k,1)));line-height:1.5}
+.idc2 .x-bar{position:absolute;left:0;right:0;bottom:0;height:1.8mm;background:linear-gradient(90deg,var(--p),var(--s),var(--t,var(--s)))}
 .idc2 .x-photo{overflow:hidden;background:#e2e8f0;display:block}
 .idc2 .x-photo img,.idc2 .x-photo svg{width:100%;height:100%;display:block;object-fit:cover}
 .idc2 .x-bc{display:block;height:6.2mm;width:24mm}
@@ -3144,7 +3146,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 .dA .x-side .x-pill{position:relative;z-index:1}
 .dA .x-main{position:absolute;left:27mm;right:0;top:0;bottom:1.8mm;padding:3.2mm 3.6mm 2mm 4mm;display:flex;flex-direction:column}
 .dA .x-head{display:flex;gap:2mm;align-items:center;color:var(--pc)}
-.dA .x-line{width:12mm;height:.7mm;background:var(--s);border-radius:1mm;margin:1.7mm 0 1.9mm}
+.dA .x-line{width:12mm;height:.7mm;background:linear-gradient(90deg,var(--s),var(--t,var(--s)));border-radius:1mm;margin:1.7mm 0 1.9mm}
 .dA .x-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 2mm;margin-top:2.2mm}
 .dA .x-foot{margin-top:auto;display:flex;justify-content:flex-end}
 /* B: Corporate Clean (landscape, diagonal header) */
@@ -3179,9 +3181,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 .dD .x-grid{display:grid;grid-template-columns:1fr 1fr;gap:1mm 2mm;margin-top:1.6mm}
 .dD .x-pill{margin-top:.8mm;align-self:flex-start}
 .dD .x-pbc{margin-top:auto;align-self:flex-end}
-.dD .x-bar,.dDb .x-bar{height:1.6mm;background:linear-gradient(90deg,var(--s),var(--p))}
+.dD .x-bar,.dDb .x-bar{height:1.6mm;background:linear-gradient(90deg,var(--s),var(--p),var(--t,var(--p)))}
 .dD .x-photo{background:#1e293b}
-.dD .x-idtxt{position:absolute;left:4.5mm;top:39.5mm;width:20mm;text-align:center;font-size:calc(5.4px*var(--k,1));letter-spacing:.14em;font-weight:700;opacity:.8}
+.dD .x-idtxt{position:absolute;left:4.5mm;top:39.5mm;width:20mm;text-align:center;font-size:calc(5.4px*var(--kR,var(--k,1)));letter-spacing:.14em;font-weight:700;opacity:.8}
 /* backs */
 .xb .x-bh{position:absolute;left:0;right:0;top:0;height:11.5mm;background:linear-gradient(100deg,var(--p),var(--pd));color:var(--pt);display:flex;align-items:center;gap:2mm;padding:0 4mm}
 .dCb .x-bh{height:14mm;justify-content:center;text-align:center}
@@ -3190,10 +3192,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 .dCb .x-bb{top:17.5mm;bottom:15mm}
 .xb .x-binfo{display:grid;grid-template-columns:1fr 1fr;gap:1.1mm 2mm}
 .dCb .x-binfo{grid-template-columns:1fr}
-.xb .x-note{font-size:calc(6px*var(--k,1));line-height:1.35;opacity:.78;margin-top:.6mm}
+.xb .x-note{font-size:calc(6px*var(--kT,var(--k,1)));line-height:1.35;opacity:.78;margin-top:.6mm}
 .xb .x-bf{position:absolute;left:4mm;right:4mm;bottom:3.4mm;display:flex;justify-content:space-between;align-items:flex-end;gap:3mm}
 .dCb .x-bf{flex-direction:column;align-items:center;gap:1.4mm}
-.xb .x-sig{min-width:22mm;text-align:center;border-top:.25mm solid currentColor;padding-top:.6mm;font-size:calc(5.8px*var(--k,1));font-weight:700;opacity:.85}
+.xb .x-sig{min-width:22mm;text-align:center;border-top:.25mm solid currentColor;padding-top:.6mm;font-size:calc(5.8px*var(--kG,var(--k,1)));font-weight:700;opacity:.85}
 .dDb .x-lab{color:var(--s)}
 .dDb .x-val,.dD .x-val{color:#fff}
 .dA .x-name,.dC .x-name,.dB .x-name{color:#0f172a}
@@ -3202,10 +3204,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* ===== Teacher / staff designs ===== */
 .idcard.idc2.tB,.idcard.idc2.tBb{width:54mm;height:85.6mm}
 .tA .x-th{position:absolute;left:0;right:5.5mm;top:0;height:12mm;background:linear-gradient(100deg,var(--p),var(--pd));color:var(--pt);display:flex;align-items:center;gap:2mm;padding:0 4mm}
-.tA .x-vert{position:absolute;right:0;top:0;bottom:0;width:5.5mm;background:var(--s);color:var(--st);display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.32em;font-size:calc(5.2px*var(--k,1));writing-mode:vertical-rl}
+.tA .x-vert{position:absolute;right:0;top:0;bottom:0;width:5.5mm;background:var(--s);color:var(--st);display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.32em;font-size:calc(5.2px*var(--kR,var(--k,1)));writing-mode:vertical-rl}
 .tA .x-photo{position:absolute;right:9.6mm;top:16mm;width:22mm;height:27mm;border-radius:2mm;border:.7mm solid var(--p);box-shadow:0 0 0 .5mm #fff,0 1.2mm 3mm rgba(0,0,0,.25)}
 .tA .x-tl{position:absolute;left:5mm;top:14.5mm;right:37mm;bottom:3.8mm;display:flex;flex-direction:column}
-.x-role{color:var(--pc);font-weight:800;letter-spacing:.1em;font-size:calc(6.6px*var(--k,1));text-transform:uppercase;margin-top:.7mm;line-height:1.2}
+.x-role{color:var(--pc);font-weight:800;letter-spacing:.1em;font-size:calc(6.6px*var(--kR,var(--k,1)));text-transform:uppercase;margin-top:.7mm;line-height:1.2}
 .x-rule{height:.5mm;width:100%;background:linear-gradient(90deg,var(--s),transparent);margin:1.5mm 0}
 .tA .x-list,.tB .x-list{display:grid;gap:.7mm}
 .tA .x-row,.tB .x-row{display:flex;gap:2mm;align-items:baseline;border-bottom:.2mm solid rgba(15,23,42,.1);padding-bottom:.5mm}
@@ -3217,7 +3219,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 .tB .x-th{position:absolute;left:0;right:0;top:9mm;height:15mm;background:linear-gradient(100deg,var(--p),var(--pd));color:var(--pt);display:flex;align-items:center;justify-content:center;gap:2mm;padding:0 3mm}
 .tB .x-photo{position:absolute;left:50%;top:26mm;transform:translateX(-50%);width:26mm;height:31mm;border-radius:2mm;border:.8mm solid #fff;box-shadow:0 0 0 .5mm var(--s),0 1.6mm 3.4mm rgba(0,0,0,.25)}
 .tB .x-main{position:absolute;left:0;right:0;top:58.6mm;bottom:3.6mm;text-align:center;padding:0 3.6mm;display:flex;flex-direction:column;align-items:center}
-.tB .x-rolebar{margin:.8mm 0 1.2mm;padding:.5mm 3mm;background:var(--s);color:var(--st);font-weight:800;letter-spacing:.1em;font-size:calc(5.8px*var(--k,1));text-transform:uppercase;border-radius:.8mm;line-height:1.4}
+.tB .x-rolebar{margin:.8mm 0 1.2mm;padding:.5mm 3mm;background:var(--s);color:var(--st);font-weight:800;letter-spacing:.1em;font-size:calc(5.8px*var(--kR,var(--k,1)));text-transform:uppercase;border-radius:.8mm;line-height:1.4}
 .tB .x-list{width:100%;text-align:left}
 .tB .x-row{justify-content:space-between}
 .tB .x-bcw{margin-top:auto}
@@ -3230,18 +3232,18 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 .tC .x-main{position:absolute;left:31mm;right:4mm;top:14.6mm;bottom:3.6mm;display:flex;flex-direction:column}
 .tC .x-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 2mm;margin-top:2mm}
 .tC .x-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:2mm}
-.tC .x-cap{font-size:calc(5px*var(--k,1));letter-spacing:.2em;font-weight:700;color:var(--pc);opacity:.8}
+.tC .x-cap{font-size:calc(5px*var(--kR,var(--k,1)));letter-spacing:.2em;font-weight:700;color:var(--pc);opacity:.8}
 .idcard.idc2.tD,.idcard.idc2.tDb{background:linear-gradient(135deg,var(--dk),var(--pd));color:#fff}
 .tD::before,.tDb::before{content:"";position:absolute;right:-12mm;top:-14mm;width:46mm;height:46mm;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--s),transparent 68%);opacity:.34}
 .tD::after,.tDb::after{content:"";position:absolute;inset:1.6mm;border:.25mm solid var(--s);border-radius:2.4mm;opacity:.7;pointer-events:none}
 .tD .x-head{position:absolute;left:6mm;right:5mm;top:3.8mm;display:flex;gap:2mm;align-items:center;color:#fff}
 .tD .x-photo{position:absolute;left:6mm;top:12mm;width:23mm;height:23mm;border-radius:50%;border:.7mm solid var(--s);box-shadow:0 0 0 .6mm rgba(255,255,255,.12);background:#1e293b}
-.tD .x-idtxt{position:absolute;left:6mm;top:37mm;width:23mm;text-align:center;font-size:calc(5.4px*var(--k,1));letter-spacing:.14em;font-weight:700;opacity:.85}
+.tD .x-idtxt{position:absolute;left:6mm;top:37mm;width:23mm;text-align:center;font-size:calc(5.4px*var(--kR,var(--k,1)));letter-spacing:.14em;font-weight:700;opacity:.85}
 .tD .x-main{position:absolute;left:33mm;right:5mm;top:12mm;bottom:5mm;display:flex;flex-direction:column}
 .tD .x-name{color:#fff}.tD .x-role{color:var(--s)}.tD .x-lab{color:var(--s)}.tD .x-val{color:#fff}
 .tD .x-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1mm 2mm;margin-top:2mm}
 .tD .x-bcw{margin-top:auto;align-self:flex-end}
-.tD .x-bar,.tDb .x-bar{height:1.6mm;background:linear-gradient(90deg,var(--s),var(--p))}
+.tD .x-bar,.tDb .x-bar{height:1.6mm;background:linear-gradient(90deg,var(--s),var(--p),var(--t,var(--p)))}
 .tBb .x-bh{height:14mm;justify-content:center;text-align:center}
 .tBb .x-bb{top:17.5mm;bottom:15mm}
 .tBb .x-binfo{grid-template-columns:1fr}
@@ -3257,10 +3259,99 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 .dCb .x-binfo,.tBb .x-binfo{grid-template-columns:1fr 1fr}
 .dCb .x-bb,.tBb .x-bb{bottom:40mm}
 .dDb .x-qr span,.tDb .x-qr span{color:#fff}
+
+/* ===== new templates, signature, third logo colour ===== */
+.idc2 .x-signimg{display:block;max-height:6mm;max-width:24mm;object-fit:contain;background:#fff;border-radius:.6mm;padding:.2mm;margin:0 auto .3mm}
+.xb .x-sigw{display:flex;flex-direction:column;align-items:center}
+.nE .x-name,.nF .x-name,.nG .x-name,.nH .x-name{color:#0f172a}
+.nE .x-lab,.nF .x-lab,.nG .x-lab,.nH .x-lab{color:var(--pc)}
+.nE .x-val,.nF .x-val,.nG .x-val,.nH .x-val{color:#0f172a}
+.idcard.idc2.nG,.idcard.idc2.nGb{width:54mm;height:85.6mm}
+/* E: Wave Header */
+.nE .x-top{position:absolute;left:0;right:0;top:0;height:17.5mm;background:linear-gradient(100deg,var(--p),var(--pd));color:var(--pt);display:flex;align-items:flex-start;gap:2mm;padding:3.2mm 4mm}
+.nE .x-top::after{content:"";position:absolute;left:-8%;right:-8%;bottom:-5.5mm;height:9mm;background:#fff;border-radius:50%;box-shadow:0 -1.2mm 0 var(--s),0 -2.4mm 0 var(--t,var(--s))}
+.nE .x-top>*{position:relative;z-index:1}
+.nE .x-photo{position:absolute;left:5mm;top:12mm;width:19mm;height:24mm;border-radius:2.4mm;border:.8mm solid #fff;box-shadow:0 0 0 .5mm var(--s),0 1.2mm 3mm rgba(0,0,0,.28);z-index:2}
+.nE .x-main{position:absolute;left:27.5mm;right:4mm;top:19.5mm;bottom:3.6mm;display:flex;flex-direction:column}
+.nE .x-pill{margin-top:.9mm;align-self:flex-start}
+.nE .x-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 2mm;margin-top:2mm}
+/* F: Classic Frame */
+.idcard.idc2.nF::before{content:"";position:absolute;inset:1.5mm;border:.5mm solid var(--p);border-radius:2.4mm;pointer-events:none}
+.idcard.idc2.nF::after{content:"";position:absolute;inset:2.5mm;border:.2mm solid var(--s);border-radius:1.8mm;pointer-events:none}
+.nF .x-head{position:absolute;left:5mm;right:5mm;top:4.2mm;display:flex;gap:2mm;align-items:center;justify-content:center;color:var(--pc)}
+.nF .x-sch{text-align:center}
+.nF .x-hr{position:absolute;left:5mm;right:5mm;top:13.2mm;height:.6mm;border-radius:1mm;background:linear-gradient(90deg,var(--p),var(--s),var(--t,var(--s)))}
+.nF .x-photo{position:absolute;right:5.5mm;top:16mm;width:20mm;height:25mm;border:.5mm solid var(--p);border-radius:1.4mm;box-shadow:0 0 0 .5mm #fff,0 0 0 .8mm var(--s)}
+.nF .x-pillw{position:absolute;right:5.5mm;top:43.4mm;width:20mm;text-align:center}
+.nF .x-main{position:absolute;left:5.5mm;right:31mm;top:15.5mm;bottom:5mm;display:flex;flex-direction:column}
+.nF .x-list,.nH .x-list,.nG .x-list{display:grid;gap:.7mm}
+.nF .x-list{margin-top:1.4mm}
+.nF .x-row,.nH .x-row,.nG .x-row{display:flex;gap:2mm;align-items:baseline;border-bottom:.2mm solid rgba(15,23,42,.1);padding-bottom:.5mm}
+.nF .x-row .x-lab,.nH .x-row .x-lab{width:11mm;flex:none}
+.nF .x-bar{display:none}
+/* G: Portrait Ribbon */
+.nG .x-b1,.nG .x-b2{position:absolute;left:0;right:0;top:0;display:block}
+.nG .x-b1{height:35.5mm;background:var(--s);clip-path:polygon(0 0,100% 0,100% 83.7%,0 100%)}
+.nG .x-b2{height:38mm;background:var(--t,var(--s));clip-path:polygon(0 0,100% 0,100% 83.4%,0 100%)}
+.nG .x-top{position:absolute;left:0;right:0;top:0;height:33mm;background:linear-gradient(160deg,var(--p),var(--pd));color:var(--pt);clip-path:polygon(0 0,100% 0,100% 84%,0 100%);display:flex;flex-direction:column;align-items:center;gap:1.2mm;padding:3.6mm 4mm 0;text-align:center}
+.nG .x-sch{text-align:center}
+.nG .x-photo{position:absolute;left:50%;top:19mm;transform:translateX(-50%);width:24mm;height:27mm;border-radius:2.4mm;border:.9mm solid #fff;box-shadow:0 0 0 .6mm var(--s),0 1.8mm 3.6mm rgba(0,0,0,.28);z-index:2}
+.nG .x-main{position:absolute;left:0;right:0;top:48.5mm;bottom:4.2mm;text-align:center;padding:0 4.2mm;display:flex;flex-direction:column;align-items:center}
+.nG .x-ribbon{width:calc(100% + 8.4mm);margin:1.1mm -4.2mm 1.6mm;background:var(--s);color:var(--st);font-weight:800;letter-spacing:.14em;font-size:calc(5.6px*var(--kR,var(--k,1)));line-height:1.8;border-top:.35mm solid var(--t,var(--s));border-bottom:.35mm solid var(--t,var(--s))}
+.nG .x-list{width:100%}
+.nG .x-row{justify-content:space-between;text-align:left}
+.nG .x-row .x-val{text-align:right}
+/* H: Tri-Colour Bold */
+.idcard.idc2.nH{background:linear-gradient(180deg,#fff,#f4f7fb)}
+.nH .x-top{position:absolute;left:0;right:0;top:0;height:11.5mm;background:var(--p);color:var(--pt);display:flex;align-items:center;gap:2mm;padding:0 4mm}
+.nH .x-b1,.nH .x-b2{position:absolute;left:0;right:0;display:block;height:1.3mm}
+.nH .x-b1{top:11.5mm;background:var(--s)}
+.nH .x-b2{top:12.8mm;background:var(--t,var(--s))}
+.nH .x-photo{position:absolute;left:4.5mm;top:17mm;width:20mm;height:25mm;border-radius:1.6mm;border:.7mm solid var(--p)}
+.nH .x-pillw{position:absolute;left:4.5mm;top:43.6mm;width:20mm;text-align:center}
+.nH .x-main{position:absolute;left:28mm;right:4mm;top:16.5mm;bottom:5mm;display:flex;flex-direction:column}
+.nH .x-list{margin-top:1.4mm}
+/* backs of the new designs */
+.nEb .x-bh::after,.nHb .x-bh::after{content:"";position:absolute;left:0;right:0;bottom:-1.3mm;height:1.3mm;background:linear-gradient(90deg,var(--s) 50%,var(--t,var(--s)) 50%)}
+.nFb .x-bh{background:transparent;color:var(--pc);border-bottom:.6mm solid var(--p);left:4mm;right:4mm;padding:0}
+.nGb::after{content:none}
+.idcard.idc2.xb.nGb .x-bh{height:14mm;justify-content:center;text-align:center}
+.idcard.idc2.xb.nGb .x-bb{top:17.5mm;bottom:40mm;right:4mm}
+.idcard.idc2.xb.nGb .x-binfo{grid-template-columns:1fr 1fr}
+.idcard.idc2.xb.nGb .x-bf{flex-direction:column;align-items:center;gap:1.4mm}
+.idcard.idc2.xb.nGb .x-qr{right:auto;left:50%;margin-left:-9mm;top:auto;bottom:20mm}
+
+/* P: Purple Service Card (from the school portal service card) */
+.idcard.idc2.nP,.idcard.idc2.nPb{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nP::before,.nPb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2.2mm,transparent 2.2mm 4.4mm);pointer-events:none}
+.nP::after,.nPb::after{content:"";position:absolute;left:50%;top:0;width:6mm;height:3mm;margin-left:-3mm;background:#fff;border-radius:0 0 3mm 3mm;pointer-events:none}
+.nP .x-head{position:absolute;left:4.5mm;right:4.5mm;top:4.2mm;display:flex;gap:2mm;align-items:center;color:#fff}
+.nP .x-logo,.nP .x-mono,.nPb .x-logo,.nPb .x-mono{border-radius:50%}
+.nP .x-hs{flex:1;min-width:0}
+.nP .x-sch,.nPb .x-sch{font-family:Georgia,"Times New Roman",serif;text-transform:none;letter-spacing:0;font-size:calc(8px*var(--kS,var(--k,1)));line-height:1.18}
+.nP .x-cap2{font-size:calc(4.8px*var(--kR,var(--k,1)));letter-spacing:.16em;font-weight:700;color:var(--s);margin-top:.5mm}
+.nP .x-pill{flex:none}
+.nP .x-gl{position:absolute;left:4.5mm;right:4.5mm;top:14.8mm;height:.3mm;background:linear-gradient(90deg,var(--s),rgba(255,255,255,.12))}
+.nP .x-photo{position:absolute;left:4.5mm;top:18mm;width:17.5mm;height:22mm;border-radius:1.8mm;border:.5mm solid var(--s);box-shadow:0 1mm 2.4mm rgba(0,0,0,.35)}
+.nP .x-main{position:absolute;left:25mm;right:4.5mm;top:17.5mm;bottom:4mm;display:flex;flex-direction:column}
+.nP .x-name{font-family:Georgia,"Times New Roman",serif;color:#fff;font-size:calc(11.5px*var(--kN,var(--k,1)))}
+.nP .x-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3mm 2mm;margin-top:2mm}
+.nP .x-lab,.nPb .x-lab{color:rgba(228,222,250,.72)}
+.nP .x-val,.nPb .x-val{color:#fff}
+.nP .x-sess{position:absolute;left:4.5mm;bottom:3.8mm}
+.nP .x-sess .x-val{color:var(--s);font-size:calc(8px*var(--kV,var(--k,1)))}
+.nP .x-bar,.nPb .x-bar{display:none}
+.nPb .x-bh{background:transparent;color:#fff;left:4.5mm;right:4.5mm;padding:0;height:12mm;border-bottom:.3mm solid var(--s)}
+.nPb .x-bb{left:4.5mm}
+.nPb .x-note{font-style:italic;color:var(--s);opacity:.9}
+.nPb .x-qr span{color:rgba(255,255,255,.75)}
+.nPb .x-sig{color:#fff}
+.nPb .x-bf{left:4.5mm;right:4.5mm}
+.nPb .x-qr{right:4.5mm}
 </style>
 <script id="idv2-js">
 var ID_BC={"0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw","3":"wnwwnnnnn","4":"nnnwwnnnw","5":"wnnwwnnnn","6":"nnwwwnnnn","7":"nnnwnnwnw","8":"wnnwnnwnn","9":"nnwwnnwnn","A":"wnnnnwnnw","B":"nnwnnwnnw","C":"wnwnnwnnn","D":"nnnnwwnnw","E":"wnnnwwnnn","F":"nnwnwwnnn","G":"nnnnnwwnw","H":"wnnnnwwnn","I":"nnwnnwwnn","J":"nnnnwwwnn","K":"wnnnnnnww","L":"nnwnnnnww","M":"wnwnnnnwn","N":"nnnnwnnww","O":"wnnnwnnwn","P":"nnwnwnnwn","Q":"nnnnnnwww","R":"wnnnnnwwn","S":"nnwnnnwwn","T":"nnnnwnwwn","U":"wwnnnnnnw","V":"nwwnnnnnw","W":"wwwnnnnnn","X":"nwnnwnnnw","Y":"wwnnwnnnn","Z":"nwwnwnnnn","-":"nwnnnnwnw",".":"wwnnnnwnn"," ":"nwwnnnwnn","*":"nwnnwnwnn"};
-function idBarcode(txt,color){
+function idBarcode(txt,color){return "";
  txt=String(txt||"").toUpperCase().replace(/[^0-9A-Z\-\. ]/g,"").slice(0,16);if(!txt)return "";
  var s="*"+txt+"*",x=0,r="",N=1,W=2.6;
  for(var i=0;i<s.length;i++){var p=ID_BC[s.charAt(i)];if(!p)continue;
@@ -3272,16 +3363,19 @@ function idTone(val){
  var c=idHex(val("idColor")||"#1459a8"),u=document.getElementById("idUse2"),c2=document.getElementById("idColor2");
  var s=(u&&u.checked&&c2)?idHex(c2.value):(/^#[0-9a-f]{6}$/i.test(val("idAcc")||"")?val("idAcc"):(idLight(c)?idMix(c,"#000000",.5):idMix(c,"#ffffff",.5)));
  var dk=idMix(c,"#000000",.78);if(idRatio(s,dk)<2.4)s=idMix(s,"#ffffff",.5);
+ var u3=document.getElementById("idUse3"),c3e=document.getElementById("idColor3");
+ var t3=(u3&&u3.checked&&c3e)?idHex(c3e.value):(/^#[0-9a-f]{6}$/i.test(val("idAcc3")||"")?val("idAcc3"):s);
  var f=document.getElementById("idFont"),z=document.getElementById("idFontSize"),ff=(f&&ID_FONTS[f.value])||"",k=((z&&+z.value)||100)/100;
  var lv=document.getElementById("idFsVal");if(lv)lv.textContent=Math.round(k*100)+"%";
  document.querySelectorAll(".id-sw .sw").forEach(function(b){b.classList.toggle("on",b.dataset.c.toLowerCase()===c.toLowerCase())});
- var st="--p:"+c+";--pd:"+idMix(c,"#000000",idLight(c)?.18:.38)+";--pt:"+(idLight(c)?"#10244a":"#ffffff")+";--pc:"+(idLight(c)?idMix(c,"#000000",.5):c)+";--s:"+s+";--st:"+(idLight(s)?"#10244a":"#ffffff")+";--dk:"+dk+";--k:"+k+";"+(ff?"font-family:"+ff+";":"");
- return {c:c,s:s,style:st,dk:dk}}
+ var st="--p:"+c+";--pd:"+idMix(c,"#000000",idLight(c)?.18:.38)+";--pt:"+(idLight(c)?"#10244a":"#ffffff")+";--pc:"+(idLight(c)?idMix(c,"#000000",.5):c)+";--s:"+s+";--st:"+(idLight(s)?"#10244a":"#ffffff")+";--dk:"+dk+";--t:"+t3+";--tt:"+(idLight(t3)?"#10244a":"#ffffff")+";--k:"+k+";"+idSizeVars(k)+";"+(ff?"font-family:"+ff+";":"");
+ return {c:c,s:s,t:t3,style:st,dk:dk}}
 function idQr(val,teacher,design,T){
  var L=teacher?ID_DESIGNS.teacher:ID_DESIGNS.student,ix=Math.max(0,L.indexOf(design));
- var u=mtVerifyUrl("I",[teacher?1:0,ix,String(T.c).replace("#",""),String(T.s).replace("#",""),val("idSchool"),val("idName"),val("idFather"),val("idClass"),val("idRoll"),val("idSession")]);
- return '<div class="x-qr">'+mtQrSvg(u)+'<span>SCAN TO VERIFY</span></div>'}
+ var u=mtVerifyUrl("I",[teacher?1:0,ix,String(T.c).replace("#",""),String(T.s).replace("#",""),val("idSchool"),val("idName"),val("idFather"),val("idClass"),val("idRoll"),val("idSession"),String(T.t||T.s).replace("#","")]);
+  return '<div class="x-qr">'+mtQrSvg(u)+'<span>SCAN TO VIEW CARD</span></div>'}
 function idCardV2(val,teacher,design){
+ if(ID_NEW.indexOf(design)>=0)return idNewCard(val,teacher,design);
  if(teacher){if(ID_DESIGNS.teacher.indexOf(design)<0)design=ID_DESIGNS.teacher[0];return idTeacherCard(val,design)}
  if(ID_DESIGNS.student.indexOf(design)<0)design=ID_DESIGNS.student[0];
  var T=idTone(val),E=escapeHtml,school=val("idSchool")||"YOUR INSTITUTION",role=teacher?"STAFF":"STUDENT";
@@ -3301,9 +3395,38 @@ function idCardV2(val,teacher,design){
  else front=head+photo+'<div class="x-idtxt">'+(val("idRoll")?"ID "+E(val("idRoll")):role)+'</div><div class="x-panel"><div class="x-name">'+nm+'</div>'+pill+'<div class="x-grid">'+rows.map(kv).join("")+'</div>'+(bc?'<div class="x-pbc">'+bc+'</div>':"")+'</div><div class="x-bar"></div>';
  var info=[["Blood Group",val("idBlood")],["Date of Birth",val("idDob")],["Phone",val("idPhone")],["Emergency",val("idEmerg")]].filter(function(r){return r[1]});
  if(val("idAddr"))info.push(["Address",val("idAddr")]);
- var bk='<div class="x-bh">'+logo+'<div class="x-sch">'+E(school)+'</div></div><div class="x-bb"><div class="x-binfo">'+info.map(kv).join("")+'</div><div class="x-note">'+E(val("idBack")||"This card is the property of the institution. If found, please return it to the address above.")+'</div></div><div class="x-bf">'+(bc?'<div>'+bc+'</div>':"<span></span>")+'<div class="x-sig">'+E(val("idSign")||"Authorized signature")+'</div></div>'+idQr(val,false,design,T)+'<div class="x-bar"></div>';
+ var bk='<div class="x-bh">'+logo+'<div class="x-sch">'+E(school)+'</div></div><div class="x-bb"><div class="x-binfo">'+info.map(kv).join("")+'</div><div class="x-note">'+E(val("idBack")||"This card is the property of the institution. If found, please return it to the address above.")+'</div></div><div class="x-bf">'+(bc?'<div>'+bc+'</div>':"<span></span>")+''+idSigHtml(val,"Authorized signature")+'</div>'+idQr(val,false,design,T)+'<div class="x-bar"></div>';
  return {front:'<div class="idcard idc2 '+d+'" style="'+T.style+'">'+front+'</div>',back:'<div class="idcard idc2 xb '+d+'b" style="'+T.style+'">'+bk+'</div>'}}
-var ID_DESIGNS={student:["Modern Professional","Corporate Clean","Portrait Premium","Dark Elite"],teacher:["Faculty Executive","Staff Lanyard","Faculty Minimal","Executive Dark Gold"]};
+
+function idSigHtml(val,def){
+ var img=(typeof idSignData!=="undefined"&&idSignData)?'<img class="x-signimg" alt="Signature" src="'+idSignData+'">':'';
+ return '<div class="x-sigw">'+img+'<div class="x-sig">'+escapeHtml(val("idSign")||def)+'</div></div>'}
+function idNewCard(val,teacher,design){
+ var T=idTone(val),E=escapeHtml,school=val("idSchool")||"YOUR INSTITUTION";
+ var d=design==="Purple Service Card"?"nP":design==="Wave Header"?"nE":design==="Classic Frame"?"nF":design==="Portrait Ribbon"?"nG":"nH";
+ var role=teacher?"STAFF":"STUDENT";
+ var rows=(teacher?[["Department",val("idFather")],["Staff No",val("idRoll")],["Valid",val("idSession")]]:[["Father",val("idFather")],["Class",val("idClass")],["Roll No",val("idRoll")],["Session",val("idSession")]]).filter(function(r){return r[1]});
+ var logo=idLogoData?'<img class="x-logo" alt="School logo" src="'+idLogoData+'">':'<span class="x-mono">'+E((school.trim().charAt(0)||"S").toUpperCase())+'</span>';
+ var photo='<span class="x-photo">'+(idPhotoData?'<img alt="Photo" src="'+idPhotoData+'">':ID_USER)+'</span>';
+ var nm=E(val("idName")||(teacher?"Teacher Name":"Student Name"));
+ var rl=(teacher&&val("idClass"))?'<div class="x-role">'+E(val("idClass"))+'</div>':'';
+ var pill='<span class="x-pill">'+role+'</span>';
+ var kv=function(r){return '<div><div class="x-lab">'+r[0]+'</div><div class="x-val">'+E(r[1])+'</div></div>'};
+ var rw=function(r){return '<div class="x-row"><span class="x-lab">'+r[0]+'</span><span class="x-val">'+E(r[1])+'</span></div>'};
+ var sch='<div class="x-sch">'+E(school)+'</div>',front="";
+ if(d==="nP"){
+  var prow=(teacher?[["Designation",val("idClass")],["Department",val("idFather")],["Staff ID",val("idRoll")]]:[["Father",val("idFather")],["Class",val("idClass")],["Roll No",val("idRoll")]]).filter(function(r){return r[1]});
+  front='<div class="x-head">'+logo+'<div class="x-hs">'+sch+'<div class="x-cap2">'+(teacher?"SERVICE CARD":"STUDENT CARD")+'</div></div>'+pill+'</div><div class="x-gl"></div>'+photo+'<div class="x-main"><div class="x-name">'+nm+'</div><div class="x-grid">'+prow.map(kv).join("")+'</div></div>'+(val("idSession")?'<div class="x-sess"><div class="x-lab">Session</div><div class="x-val">'+E(val("idSession"))+'</div></div>':'')}
+ else if(d==="nE")front='<div class="x-top">'+logo+sch+'</div>'+photo+'<div class="x-main"><div class="x-name">'+nm+'</div>'+rl+pill+'<div class="x-grid">'+rows.map(kv).join("")+'</div></div><div class="x-bar"></div>';
+ else if(d==="nF")front='<div class="x-head">'+logo+sch+'</div><div class="x-hr"></div>'+photo+'<div class="x-pillw">'+pill+'</div><div class="x-main"><div class="x-name">'+nm+'</div>'+rl+'<div class="x-list">'+rows.map(rw).join("")+'</div></div>';
+ else if(d==="nG")front='<i class="x-b2"></i><i class="x-b1"></i><div class="x-top">'+logo+sch+'</div>'+photo+'<div class="x-main"><div class="x-name">'+nm+'</div>'+rl+'<div class="x-ribbon">'+role+'</div><div class="x-list">'+rows.map(rw).join("")+'</div></div><div class="x-bar"></div>';
+ else front='<div class="x-top">'+logo+sch+'</div><i class="x-b1"></i><i class="x-b2"></i>'+photo+'<div class="x-pillw">'+pill+'</div><div class="x-main"><div class="x-name">'+nm+'</div>'+rl+'<div class="x-list">'+rows.map(rw).join("")+'</div></div><div class="x-bar"></div>';
+ var info=[["Blood Group",val("idBlood")],["Date of Birth",val("idDob")],["Phone",val("idPhone")],["Emergency",val("idEmerg")]].filter(function(r){return r[1]});
+ if(val("idAddr"))info.push(["Address",val("idAddr")]);
+ var bk='<div class="x-bh">'+logo+sch+'</div><div class="x-bb"><div class="x-binfo">'+info.map(kv).join("")+'</div><div class="x-note">'+E(val("idBack")||"This card is the property of the institution. If found, please return it to the address above.")+'</div></div><div class="x-bf"><span></span>'+idSigHtml(val,d==="nP"?"Principal stamp and sign":(teacher?"Principal":"Authorized signature"))+'</div>'+idQr(val,teacher,design,T)+'<div class="x-bar"></div>';
+ return {front:'<div class="idcard idc2 '+d+'" style="'+T.style+'">'+front+'</div>',back:'<div class="idcard idc2 xb '+d+'b" style="'+T.style+'">'+bk+'</div>'}}
+var ID_NEW=["Wave Header","Classic Frame","Portrait Ribbon","Tri-Colour Bold","Purple Service Card"];
+var ID_DESIGNS={student:["Modern Professional","Corporate Clean","Portrait Premium","Dark Elite"].concat(ID_NEW),teacher:["Faculty Executive","Staff Lanyard","Faculty Minimal","Executive Dark Gold"].concat(ID_NEW)};
 function idTeacherCard(val,design){
  var T=idTone(val),E=escapeHtml,school=val("idSchool")||"YOUR INSTITUTION";
  var d=design==="Staff Lanyard"?"tB":design==="Faculty Minimal"?"tC":design==="Executive Dark Gold"?"tD":"tA";
@@ -3322,7 +3445,7 @@ function idTeacherCard(val,design){
  else front='<div class="x-head">'+logo+'<div class="x-sch">'+E(school)+'</div><span class="x-pill" style="margin-left:auto">STAFF</span></div>'+photo+'<div class="x-idtxt">'+(no?"ID "+E(no):"STAFF")+'</div><div class="x-main"><div class="x-name">'+nm+'</div>'+rl+'<div class="x-grid">'+rows.map(kv).join("")+'</div>'+(bc?'<div class="x-bcw">'+bc+'</div>':"")+'</div><div class="x-bar"></div>';
  var info=[["Blood Group",val("idBlood")],["Date of Birth",val("idDob")],["Phone",val("idPhone")],["Emergency",val("idEmerg")]].filter(function(r){return r[1]});
  if(val("idAddr"))info.push(["Address",val("idAddr")]);
- var bk='<div class="x-bh">'+logo+'<div class="x-sch">'+E(school)+'</div></div><div class="x-bb"><div class="x-binfo">'+info.map(kv).join("")+'</div><div class="x-note">'+E(val("idBack")||"This card is the property of the institution. If found, please return it to the address above.")+'</div></div><div class="x-bf">'+(bc?'<div>'+bc+'</div>':"<span></span>")+'<div class="x-sig">'+E(val("idSign")||"Principal")+'</div></div>'+idQr(val,true,design,T)+'<div class="x-bar"></div>';
+ var bk='<div class="x-bh">'+logo+'<div class="x-sch">'+E(school)+'</div></div><div class="x-bb"><div class="x-binfo">'+info.map(kv).join("")+'</div><div class="x-note">'+E(val("idBack")||"This card is the property of the institution. If found, please return it to the address above.")+'</div></div><div class="x-bf">'+(bc?'<div>'+bc+'</div>':"<span></span>")+''+idSigHtml(val,"Principal")+'</div>'+idQr(val,true,design,T)+'<div class="x-bar"></div>';
  return {front:'<div class="idcard idc2 '+d+'" style="'+T.style+'">'+front+'</div>',back:'<div class="idcard idc2 xb '+d+'b" style="'+T.style+'">'+bk+'</div>'}}
 document.addEventListener("change",function(e){
  if(!e.target||e.target.id!=="idType")return;
@@ -3911,7 +4034,7 @@ var mtQR=(function(){
  function head(t,s){return '<div class="vf-top"><div class="vf-ok">✓</div><div><h1>'+esc(t)+'</h1><p>'+esc(s)+'</p></div></div>'}
  function renderID(a){
   var teacher=a[0]==="1",list=teacher?ID_DESIGNS.teacher:ID_DESIGNS.student,ds=list[+a[1]]||list[0];
-  var map={idColor:"#"+a[2],idAcc:a[3]?"#"+a[3]:"",idSchool:a[4],idName:a[5],idFather:a[6],idClass:a[7],idRoll:a[8],idSession:a[9]};
+  var map={idColor:"#"+a[2],idAcc:a[3]?"#"+a[3]:"",idSchool:a[4],idName:a[5],idFather:a[6],idClass:a[7],idRoll:a[8],idSession:a[9],idAcc3:a[10]?"#"+a[10]:""};
   var sl=idLogoData,sp=idPhotoData;idLogoData="";idPhotoData="";var v;try{v=idCardV2(function(i){return map[i]||""},teacher,ds)}finally{idLogoData=sl;idPhotoData=sp}
   return head(teacher?"Staff ID card":"Student ID card","The details below were read from the QR code on the card.")+'<div class="vf-card ids">'+v.front+'</div><div class="vf-list">'+row("School",a[4])+row("Name",a[5])+row(teacher?"Department / subject":"Father's name",a[6])+row(teacher?"Designation":"Class",a[7])+row(teacher?"Staff number":"Roll number",a[8])+row("Session / validity",a[9])+'</div>'}
  function renderDMC(a){
@@ -3977,4 +4100,53 @@ var mtQR=(function(){
  var q=false;new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;inject()})}).observe(D.body,{childList:true,subtree:true});inject();
 })();
 </script>
+<script id="idsign-js">
+(function(){
+ var D=document;
+ function shrink(file,max,cb){
+  var r=new FileReader();
+  r.onload=function(){var im=new Image();im.onload=function(){
+   var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=D.createElement("canvas");
+   c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+   var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   cb(c.toDataURL("image/jpeg",.9))};
+   im.onerror=function(){try{toast("Could not read this image.")}catch(e){}};im.src=r.result};
+  r.readAsDataURL(file)}
+ D.addEventListener("change",function(e){
+  var t=e.target;if(!t||t.id!=="idSignFile")return;
+  var f=t.files&&t.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){try{toast("Please choose an image file.")}catch(x){}t.value="";return}
+  shrink(f,600,function(u){idSignData=u;try{localStorage.setItem("mt_id_sign",u)}catch(x){}t.value="";try{updateID()}catch(x){}try{toast("Signature added")}catch(x){}})});
+ D.addEventListener("click",function(e){
+  if(!e.target||e.target.id!=="idSignRm")return;
+  idSignData="";try{localStorage.removeItem("mt_id_sign")}catch(x){}try{updateID()}catch(x){}try{toast("Signature removed")}catch(x){}});
+})();
+</script>
+<script id="idpurple-js">
+document.addEventListener("change",function(e){
+ var t=e.target;if(!t||t.id!=="idDesign"||t.value!=="Purple Service Card")return;
+ if(typeof idLogoData!=="undefined"&&idLogoData)return;
+ var set=function(id,v){var el=document.getElementById(id);if(el){el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}};
+ set("idColor","#4b3f7a");var u=document.getElementById("idUse2");if(u)u.checked=true;set("idColor2","#f2c230");
+ var u3=document.getElementById("idUse3");if(u3)u3.checked=false;try{updateID()}catch(x){}});
+</script>
+<script id="idsizes-js">
+var ID_SZ=[["idSzSch","kS"],["idSzName","kN"],["idSzLab","kL"],["idSzVal","kV"],["idSzRole","kR"],["idSzNote","kT"],["idSzSig","kG"]];
+function idSizeVars(k){
+ var o=[];
+ ID_SZ.forEach(function(p){
+  var e=document.getElementById(p[0]),m=e?(+e.value||100)/100:1,l=document.getElementById(p[0]+"V");
+  if(l)l.textContent=Math.round(m*100)+"%";
+  o.push("--"+p[1]+":"+(k*m).toFixed(3))});
+ return o.join(";")}
+document.addEventListener("click",function(e){
+ if(!e.target||e.target.id!=="idSzReset")return;
+ ID_SZ.forEach(function(p){var el=document.getElementById(p[0]);if(el)el.value=100});
+ try{updateID()}catch(x){}});
+</script>
+<style id="idsizes-css">
+.id-szg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 16px}
+.id-sz label{display:block;font-size:13px;margin-bottom:2px}
+.id-sz input[type=range]{width:100%}
+</style>
 </body></html>
