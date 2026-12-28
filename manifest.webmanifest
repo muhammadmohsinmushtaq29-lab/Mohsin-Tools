@@ -9,25 +9,25 @@
   "theme_color": "#10244a",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "badge-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-192.png",
+      "src": "badge-mask-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "badge-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "badge-mask-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
