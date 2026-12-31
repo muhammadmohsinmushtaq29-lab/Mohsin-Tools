@@ -3914,4 +3914,55 @@ window.render("sm")})();
 if(!ok){if(!document.getElementById("smModal")){const b=document.createElement("button");b.dataset.smlogin="";b.hidden=true;document.body.append(b);b.click();b.remove()}const box=document.querySelector("#smModal .pc-box");if(box&&!box.querySelector("[data-ab=login]"))box.insertAdjacentHTML("beforeend",'<p style="text-align:center;margin:14px 0 0"><button type="button" class="btn" data-ab="login">🔒 Admin login</button></p>')}else{const m=document.getElementById("smModal");if(m&&(adm||was))m.remove();if(was){window.render(adm?"about":"sm");if(window.mtAdminSync)window.mtAdminSync()}}}
 check();setInterval(check,500)})();
 </script>
+<style id="erp-css">
+#erpSide,#erpHome,#erpAsk,#erpBox{display:none}
+body.erp #erpAsk{display:block;position:fixed;right:18px;bottom:96px;z-index:900;background:#059669;color:#fff;border:0;border-radius:999px;padding:13px 20px;font-weight:700;cursor:pointer}
+body.erp #erpBox.on{display:flex;flex-direction:column;gap:10px;position:fixed;right:18px;bottom:152px;z-index:900;width:min(360px,calc(100vw - 36px));max-height:60vh;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:16px;padding:14px;box-shadow:0 16px 40px #0004}
+#erpLog{overflow:auto;white-space:pre-wrap;font-size:14px}#erpBox input{min-height:42px;border:1px solid #94a3b8;border-radius:10px;padding:0 12px;background:#fff;color:#0f172a}
+body.erp #erpHome{display:block;margin-bottom:16px}
+.erp-hero{background:linear-gradient(120deg,#0b1530,#17306b);color:#fff;border-radius:18px;padding:24px}.erp-hero h2{color:#fff;margin:4px 0;font-size:clamp(20px,3vw,28px)}
+.erp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.erp-card,.erp-table{background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:14px;padding:16px}.erp-card b{display:block;font-size:26px}.erp-card span{font-size:13px;color:#475569}
+.erp-table{overflow-x:auto}.erp-table table{width:100%;border-collapse:collapse}.erp-table :is(th,td){text-align:left;padding:10px;border-bottom:1px solid #e2e8f0}
+body.erp #smBody.has-home>:not(#erpHome){display:none}
+@media(min-width:900px){
+body.erp #erpSide{display:block;position:fixed;inset:0 auto 0 0;width:236px;overflow:auto;background:#0b1530;color:#fff;z-index:800;padding:16px 10px}
+#erpSide h3{color:#fff;margin:0 8px 14px;font-size:17px}#erpSide button{display:block;width:100%;text-align:left;background:none;border:0;color:#cbd5e1;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+#erpSide button:hover,#erpSide button.on{background:#064e3b;color:#fff}#erpSide .ico{display:none}
+body.erp .app{margin-left:236px;display:block}body.erp .app>aside,body.erp .bnav,body.erp [data-smtab].btn{display:none!important}
+body.erp #erpAsk{bottom:20px}body.erp #erpBox.on{bottom:76px}}
+</style>
+<script id="erp-js">
+(function(){
+const $=q=>document.querySelector(q),E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ses=()=>window.auSession&&window.auSession();
+const data=()=>{let d={};try{d=JSON.parse(localStorage.getItem("mt_sm_"+ses().email))||{}}catch(e){}return{students:d.students||[],teachers:d.teachers||[],fees:d.fees||[],att:d.att||{}}};
+const day=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const money=()=>["principal","accountant",undefined,""].includes(ses().role);
+const rs=n=>"Rs "+Number(n).toLocaleString("en-PK");
+function facts(){const d=data(),m=day().slice(0,7),a=d.att[day()]||{},paid=d.fees.filter(f=>f.m===m);return{d,a,paid,present:Object.values(a).filter(v=>v==="P").length,marked:Object.keys(a).length,got:paid.reduce((t,f)=>t+(+f.amt||0),0),due:d.students.filter(x=>!paid.some(f=>f.sid===x.id))}}
+function home(){const F=facts(),h=new Date().getHours(),cls=[...new Set(F.d.students.map(x=>x.cls))].sort();
+const card=(v,l)=>`<div class="erp-card"><span>${l}</span><b>${v}</b></div>`;
+return `<div class="erp-hero"><div>${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><h2>${h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening"}, ${E(ses().school||ses().name)}</h2><div>${F.marked?`Today ${F.present} of ${F.marked} marked students are present.`:"Attendance is not marked yet today."}</div></div>
+<div class="erp-cards">${card(F.d.students.length,"Total students")}${card(F.marked?Math.round(F.present*100/F.marked)+"%":"—","Attendance today")}${card(F.d.teachers.length,"Teachers")}${money()?card(rs(F.got),"Fees this month")+card(F.due.length,"Students with fee due"):""}</div>
+<div class="erp-table"><h3>Class performance</h3>${cls.length?`<table><tr><th>Class</th><th>Students</th><th>Present today</th>${money()?"<th>Fee due</th>":""}</tr>${cls.map(c=>{const l=F.d.students.filter(x=>x.cls===c);return `<tr><td>${E(c||"—")}</td><td>${l.length}</td><td>${l.filter(x=>F.a[x.id]==="P").length}</td>${money()?`<td>${F.due.filter(x=>x.cls===c).length}</td>`:""}</tr>`}).join("")}</table>`:"<p>Register students to see classes here.</p>"}</div>`}
+function answer(q){const F=facts(),t=q.toLowerCase(),has=r=>r.test(t);
+const one=F.d.students.find(x=>x.name&&t.includes(x.name.toLowerCase()));
+if(one)return `${one.name}\nClass: ${one.cls}\nRoll no: ${one.roll||"-"}\nFather: ${one.father||"-"}${money()?"\nThis month fee: "+(F.due.includes(one)?"due":"paid"):""}`;
+if(has(/fee|fees|فیس/)){if(!money())return "Fee details are only for Principal and Accountant.";return `Collected this month: ${rs(F.got)}\nFee due: ${F.due.length} students\n${F.due.slice(0,10).map(x=>x.name+" ("+x.cls+")").join("\n")}`}
+if(has(/attend|present|absent|hazri|حاضری/))return F.marked?`Present: ${F.present}\nAbsent or leave: ${F.marked-F.present}`:"Attendance is not marked today.";
+if(has(/teacher|ustad/))return "Teachers: "+F.d.teachers.length;
+if(has(/student|talib|class/))return "Total students: "+F.d.students.length;
+return "Ask about fees, attendance, students, teachers, or type a student's name."}
+document.body.insertAdjacentHTML("beforeend",'<nav id="erpSide" aria-label="School menu"></nav><button id="erpAsk" type="button">💬 School Assistant</button><div id="erpBox" role="dialog" aria-label="School Assistant"><b>School Assistant</b><div id="erpLog">Ask about fees, attendance or a student.</div><input id="erpQ" placeholder="Type a question, press Enter" aria-label="Question"></div>');
+let last="";
+setInterval(()=>{const x=ses(),on=!!(x&&x.provider==="school");document.body.classList.toggle("erp",on);if(!on){last="";$("#erpLog").textContent="Ask about fees, attendance or a student.";$("#erpBox").classList.remove("on");return}
+const nav=$("#smNav"),side=$("#erpSide");if(nav&&last!==nav.innerHTML){last=nav.innerHTML;side.innerHTML="<h3>"+E(x.school||"School")+"</h3>"+last}
+const cur=window.currentPage,b=$("#smBody"),ov=$('[data-smtab="ov"].btn.primary');
+side.querySelectorAll("[data-smtab]").forEach(n=>n.classList.toggle("on",cur==="sm"?!!$(`[data-smtab="${n.dataset.smtab}"].btn.primary`):n.dataset.smtab===cur));
+if(b){const want=cur==="sm"&&!!ov;b.classList.toggle("has-home",want);let h=$("#erpHome");if(want&&!h){b.insertAdjacentHTML("afterbegin",'<div id="erpHome"></div>');$("#erpHome").innerHTML=home()}else if(!want&&h)h.remove()}},400);
+$("#erpAsk").onclick=()=>{$("#erpBox").classList.toggle("on");$("#erpQ").focus()};
+$("#erpQ").onkeydown=e=>{if(e.key!=="Enter"||!e.target.value.trim()||!ses())return;$("#erpLog").textContent=answer(e.target.value);e.target.value=""};
+})();
+</script>
 </body></html>
