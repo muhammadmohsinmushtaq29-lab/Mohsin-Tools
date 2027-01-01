@@ -19,7 +19,7 @@
 <meta property="og:title" content="School Management — Learn Smarter. Create Faster. Achieve More.">
 <meta property="og:description" content="School management: student records, attendance, fees, marks, certificates, exam papers and timetables.">
 <title>School Management — Learn Smarter. Create Faster. Achieve More.</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("mt_theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mt_theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <style>
 :root{--bg:#f3f7fc;--panel:#fff;--ink:#17243d;--muted:#687790;--line:#dce5f1;--nav:#10244a;--blue:#246bfe;--cyan:#1dc8e8;--soft:#eaf2ff;--shadow:0 12px 34px #10244a12}
 [data-theme="dark"]{--bg:#0b1424;--panel:#111f35;--ink:#edf4ff;--muted:#a4b4cc;--line:#263854;--nav:#071020;--soft:#152b4b;--shadow:0 12px 34px #0003}
@@ -3932,6 +3932,15 @@ body.erp #erpSide{display:block;position:fixed;inset:0 auto 0 0;width:236px;over
 body.erp .app{margin-left:236px;display:block}body.erp .app>aside,body.erp .bnav,body.erp [data-smtab].btn{display:none!important}
 body.erp #erpAsk{bottom:20px}body.erp #erpBox.on{bottom:76px}}
 </style>
+<style id="erp-light">
+.erp-quick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.erp-quick button{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;font-weight:600;cursor:pointer}
+.erp-quick button:hover{border-color:#059669;background:#ecfdf5}
+#erpSide .ei{display:inline-block;width:26px}
+.erp-card{border-left:5px solid #059669}.erp-card:nth-child(2n){border-left-color:#2563eb}
+[data-theme="light"] body.erp,[data-theme="light"] body.erp .app,[data-theme="light"] body.erp main{background:#f4f6fb!important}
+[data-theme="light"] body.erp::before,[data-theme="light"] body.erp::after{display:none!important}
+</style>
 <script id="erp-js">
 (function(){
 const $=q=>document.querySelector(q),E=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -3945,6 +3954,7 @@ function home(){const F=facts(),h=new Date().getHours(),cls=[...new Set(F.d.stud
 const card=(v,l)=>`<div class="erp-card"><span>${l}</span><b>${v}</b></div>`;
 return `<div class="erp-hero"><div>${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><h2>${h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening"}, ${E(ses().school||ses().name)}</h2><div>${F.marked?`Today ${F.present} of ${F.marked} marked students are present.`:"Attendance is not marked yet today."}</div></div>
 <div class="erp-cards">${card(F.d.students.length,"Total students")}${card(F.marked?Math.round(F.present*100/F.marked)+"%":"—","Attendance today")}${card(F.d.teachers.length,"Teachers")}${money()?card(rs(F.got),"Fees this month")+card(F.due.length,"Students with fee due"):""}</div>
+<div class="erp-quick">${[["students","➕ Add student"],["att","✅ Attendance"],["fees","💵 Collect fee"],["rollslip","🎫 Roll No Slip"],["compose","📝 Make paper"]].filter(q=>$(`#smNav [data-smtab="${q[0]}"]`)).map(q=>`<button type="button" data-smtab="${q[0]}">${q[1]}</button>`).join("")}</div>
 <div class="erp-table"><h3>Class performance</h3>${cls.length?`<table><tr><th>Class</th><th>Students</th><th>Present today</th>${money()?"<th>Fee due</th>":""}</tr>${cls.map(c=>{const l=F.d.students.filter(x=>x.cls===c);return `<tr><td>${E(c||"—")}</td><td>${l.length}</td><td>${l.filter(x=>F.a[x.id]==="P").length}</td>${money()?`<td>${F.due.filter(x=>x.cls===c).length}</td>`:""}</tr>`}).join("")}</table>`:"<p>Register students to see classes here.</p>"}</div>`}
 function answer(q){const F=facts(),t=q.toLowerCase(),has=r=>r.test(t);
 const one=F.d.students.find(x=>x.name&&t.includes(x.name.toLowerCase()));
@@ -3957,7 +3967,7 @@ return "Ask about fees, attendance, students, teachers, or type a student's name
 document.body.insertAdjacentHTML("beforeend",'<nav id="erpSide" aria-label="School menu"></nav><button id="erpAsk" type="button">💬 School Assistant</button><div id="erpBox" role="dialog" aria-label="School Assistant"><b>School Assistant</b><div id="erpLog">Ask about fees, attendance or a student.</div><input id="erpQ" placeholder="Type a question, press Enter" aria-label="Question"></div>');
 let last="";
 setInterval(()=>{const x=ses(),on=!!(x&&x.provider==="school");document.body.classList.toggle("erp",on);if(!on){last="";$("#erpLog").textContent="Ask about fees, attendance or a student.";$("#erpBox").classList.remove("on");return}
-const nav=$("#smNav"),side=$("#erpSide");if(nav&&last!==nav.innerHTML){last=nav.innerHTML;side.innerHTML="<h3>"+E(x.school||"School")+"</h3>"+last}
+const nav=$("#smNav"),side=$("#erpSide");if(nav&&last!==nav.innerHTML){last=nav.innerHTML;side.innerHTML="<h3>"+E(x.school||"School")+"</h3>"+last;const IC={ov:"🏠",students:"🎓",teachers:"👩‍🏫",classes:"🏫",att:"✅",fees:"💵",feesheet:"📊",marks:"📈",salary:"💼",rules:"📘",idcard:"🪪",certificate:"🏅",grades:"🏆",dmc:"📄",timetable:"🗓",paper:"🧾",compose:"📝",rollslip:"🎫",datesheet:"📅",challan:"🧾",notices:"📢",logins:"🔑",profile:"⚙️"};side.querySelectorAll("button").forEach(n=>{const i=n.querySelector(".ico");if(i){i.textContent=IC[n.dataset.smtab]||"📄";i.className="ei"}})}
 const cur=window.currentPage,b=$("#smBody"),ov=$('[data-smtab="ov"].btn.primary');
 side.querySelectorAll("[data-smtab]").forEach(n=>n.classList.toggle("on",cur==="sm"?!!$(`[data-smtab="${n.dataset.smtab}"].btn.primary`):n.dataset.smtab===cur));
 if(b){const want=cur==="sm"&&!!ov;b.classList.toggle("has-home",want);let h=$("#erpHome");if(want&&!h){b.insertAdjacentHTML("afterbegin",'<div id="erpHome"></div>');$("#erpHome").innerHTML=home()}else if(!want&&h)h.remove()}},400);
