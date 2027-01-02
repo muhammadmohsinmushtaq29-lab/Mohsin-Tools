@@ -3820,24 +3820,6 @@ const r=window.render;window.render=function(p){const x=r.apply(this,arguments);
 #cpPrev>div{background:#fff;color:#000;padding:28px;border:1px solid #bbb;margin-top:16px}
 #cpPrev>div :is(h2,h3){color:#000}
 </style>
-<style id="design-3">
-/* Professional layer: navy, thin gold rule, flat surfaces */
-@media screen{
-#content{--nv:color-mix(in srgb,var(--ac,#246bfe) 30%,#0f1f3d);--gold:#b8902f;--tint:color-mix(in srgb,var(--ac,#246bfe) 6%,transparent)}
-#content .page-title{border:0;border-radius:10px;padding:18px 22px;margin-bottom:10px;color:#fff;background:var(--nv);border-bottom:3px solid var(--gold);font-size:clamp(21px,2.6vw,28px)}
-#content .panel{border-radius:10px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(15,31,61,.08)}
-#content .panel>h2,#content .panel>h3,#content .section-head :is(h2,h3){font-size:17px;padding-bottom:8px;margin:0 0 14px;border-bottom:1px solid var(--line)}
-#content :is(.stat,.tool-card){border-radius:10px;border:1px solid var(--line);border-top:3px solid var(--nv);box-shadow:none}
-#content .field :is(input,select,textarea){border-radius:7px}
-#content .btn{border-radius:7px;padding-inline:18px;box-shadow:none}
-#content .btn.primary{background:var(--nv);color:#fff;border-color:var(--nv)}
-#content .table-wrap{border:1px solid var(--line);border-radius:8px}
-#content .table-wrap th{background:var(--nv);color:#fff;padding:11px 10px}
-#content .table-wrap tbody tr:nth-child(even){background:var(--tint)}
-.topbar{border-bottom:1px solid #b8902f}
-}
-</style>
-
 <script id="roll-js">
 function mtNextRoll(list,cls){return String(list.filter(x=>x.cls===cls).reduce((m,x)=>Math.max(m,parseInt(x.roll,10)||0),0)+1)}
 /* students saved earlier without a roll number get one */
@@ -3848,7 +3830,7 @@ function mtRolls(){const s=window.auSession&&window.auSession();if(!s)return[];c
 const $=s=>document.querySelector(s),E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const F={name:"Student name",father:"Father name",roll:"Roll no",cls:"Class",adm:"Admission no",dob:"Date of birth",address:"Address",from:"Studied / served from",to:"To",conduct:"Conduct",reason:"Reason for leaving",dues:"Dues status",phone:"Phone",prev:"Previous school",staff:"Staff name",post:"Post / subject",exam:"Exam",center:"Exam centre",month:"Month",amt:"Amount (Rs)",fine:"Fine (Rs)",deduct:"Deduction (Rs)",due:"Due date",rows:"Papers (one per line: date - day - subject - time)"};
 const b=v=>`<b><u>&nbsp;${E(v)||"__________"}&nbsp;</u></b>`;
-const tbl=a=>`<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:15px;line-height:1.5">${a.map(([k,v])=>`<tr><th style="border:1px solid #c9d0dc;background:rgba(15,31,61,.06);padding:8px 12px;text-align:left;width:38%">${k}</th><td style="border:1px solid #c9d0dc;padding:8px 12px">${E(v)}</td></tr>`).join("")}</table>`;
+const tbl=a=>`<table style="width:100%;border-collapse:collapse">${a.map(([k,v])=>`<tr><th style="border:1px solid #000;padding:7px;text-align:left;width:40%">${k}</th><td style="border:1px solid #000;padding:7px">${E(v)}</td></tr>`).join("")}</table>`;
 const rows=v=>tbl(String(v.rows||"").split("\n").filter(x=>x.trim()).map((x,i)=>[i+1,x]));
 const pick=(v,k)=>tbl(k.split(" ").map(x=>[F[x],v[x]]));
 const D={
@@ -3864,28 +3846,11 @@ salaryslip:["Salary Slip","staff post month amt deduct",v=>pick(v,"staff post mo
 const sess=()=>window.auSession&&window.auSession()||{};
 const students=()=>{try{return JSON.parse(localStorage.getItem("mt_sm_"+sess().email)).students||[]}catch(e){return []}};
 let cur,v={};
-const slip=v=>{const N="#0f1f3d",G="#b8902f",L="#d5dbe5",logo=localStorage.getItem("rs_logo"),S="font-family:Georgia,'Times New Roman',serif";
-const rw=String(v.rows||"").split("\n").filter(x=>x.trim()).map(l=>{const a=l.trim().split(/\s+[-–]\s+|\s*[|,]\s*/);return [a[0],a[1],a[2],a.slice(3).join(" – ")]});
-const cell=(k,x,w)=>`<div style="padding:8px 12px;border-right:1px solid ${L};border-bottom:1px solid ${L};${w?"grid-column:1/-1":""}"><div style="font-size:11px;color:#5b6678">${k}</div><div style="font-size:${w?20:16}px;font-weight:700">${E(x)||"—"}</div></div>`;
-const sign=t=>`<span style="border-top:1px solid ${N};min-width:150px;text-align:center;padding-top:4px">${t}</span>`;
-const list=(h,a)=>`<div style="flex:1 1 220px"><b style="${S};color:${N};font-size:13px">${h}</b><ol style="margin:4px 0 0;padding-left:16px;font-size:11px;line-height:1.6">${a.map(i=>`<li>${i}</li>`).join("")}</ol></div>`;
-return `<div style="max-width:660px;margin:auto;background:#fff;color:#16181d;border:2px solid ${N};padding:5px;font-family:Arial,Helvetica,sans-serif;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid"><div style="border:1px solid ${G};position:relative">
-${logo?`<img src="${logo}" alt="" style="position:absolute;left:25%;top:30%;width:50%;opacity:.05;pointer-events:none">`:""}
-<div style="display:flex;align-items:center;gap:14px;padding:16px 18px;background:${N};border-bottom:4px solid ${G}">${logo?`<img src="${logo}" alt="" style="width:70px;height:70px;border-radius:50%;background:#fff;object-fit:contain">`:""}<div style="flex:1;text-align:center;color:#fff"><div style="${S};font-size:28px;font-weight:700">${E(v.school)}</div><div style="font-size:13px;margin-top:4px;color:#e9d9ac">${E(v.exam)} Examination</div></div>${logo?'<span style="width:70px"></span>':""}</div>
-<div style="text-align:center;margin:12px 0"><span style="${S};display:inline-block;border-top:1px solid ${G};border-bottom:1px solid ${G};padding:4px 26px;font-size:18px;font-weight:700;color:${N}">Roll Number Slip</span></div>
-<div style="display:flex;gap:12px;padding:0 18px"><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid ${L};border-left:1px solid ${L}">${cell("Student name",v.name,1)}${cell("Father name",v.father)}${cell("Class",v.cls)}${v.center?cell("Examination centre",v.center,1):""}</div><div style="border:2px solid ${N};display:flex;flex-direction:column;min-width:130px;text-align:center"><div style="background:${N};color:#fff;font-size:12px;padding:5px">Roll number</div><div style="${S};flex:1;display:grid;place-items:center;font-size:44px;font-weight:700;color:${N}">${E(v.roll)||"—"}</div></div></div>
-<div style="padding:14px 18px 0"><table style="width:100%;border-collapse:collapse;font-size:13px;position:relative"><tr style="background:${N};color:#fff">${["Date","Day","Subject","Time"].map(h=>`<th style="padding:9px 4px;border:1px solid ${N}">${h}</th>`).join("")}</tr>${rw.map((r,i)=>`<tr style="background:${i%2?"rgba(15,31,61,.05)":"transparent"}">${r.map((x,j)=>`<td style="border:1px solid ${L};padding:7px 5px;text-align:center;${j===2?"font-weight:700":""}">${E(x)}</td>`).join("")}</tr>`).join("")}</table>
-<div style="display:flex;justify-content:space-between;gap:20px;padding:42px 4px 14px;font-size:12px">${sign("Controller of examinations")}${sign("Principal and school stamp")}</div></div>
-<div style="display:flex;flex-wrap:wrap;gap:18px;margin:0 18px;padding:10px 0;border-top:1px solid ${G}">${list("Instructions",["Bring this slip to the examination hall.","Arrive 15 minutes before the paper.","Mobile phones and smart watches are not allowed.","Use only blue or black ink."])}${list("During the paper",["Read every question carefully.","Manage your time well.","Keep your answer sheet neat.","Follow the invigilator’s instructions."])}</div>
-<div style="background:${N};color:#fff;text-align:center;${S};font-style:italic;font-size:14px;padding:8px">Best of luck — Management, ${E(v.school)}</div></div></div>`};
-const doc=()=>cur==="rollslip"?slip(v):(()=>{const t=mtT(),c=t[1],g=t[2],sign=x=>`<span style="border-top:1px solid #111;min-width:150px;text-align:center;font-size:13px;padding-top:4px">${x}</span>`;
-return `<div style="background:${t[4]};color:#16181d;border:2px solid ${c};padding:5px;font-family:Georgia,'Times New Roman',serif;line-height:1.9;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="border:1px solid ${g};padding:28px 36px"><div style="text-align:center;border-bottom:3px solid ${c};padding-bottom:12px"><h1 style="margin:0;color:${c};font-size:30px;line-height:1.3">${E(v.school)}</h1></div><div style="border-top:1px solid ${g};margin-top:3px"></div><div style="text-align:center;margin:20px 0"><h2 style="display:inline-block;color:${c};border-top:1px solid ${g};border-bottom:1px solid ${g};padding:3px 28px;font-size:20px;margin:0">${D[cur][0]}</h2></div><p style="display:flex;justify-content:space-between;gap:12px;font-size:13px;font-family:Arial,sans-serif"><span>Serial no: ${b(v.serial)}</span><span>Date: ${E(v.date)}</span></p><div style="font-size:16px">${D[cur][2](v)}</div><div style="display:flex;justify-content:space-between;margin-top:75px;gap:24px">${sign("Prepared by")}${sign("Principal and school stamp")}</div></div></div>`})();
-const inp=(k,l,t)=>`<div class="field"><label>${l}</label>${k==="rows"?`<textarea data-dc="${k}" rows="7" style="width:100%">${E(v[k]||"")}</textarea>`:`<input data-dc="${k}" type="${t||"text"}" value="${E(v[k])}">`}</div>`;
+const doc=()=>`<div style="background:${mtT()[4]};color:#111;border:${mtT()[3]} ${mtT()[1]};outline:1px solid ${mtT()[2]};outline-offset:-9px;padding:36px 40px;font-family:Georgia,'Times New Roman',serif;line-height:1.9;-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="text-align:center;border-bottom:3px double ${mtT()[2]};padding-bottom:10px"><h1 style="margin:0;color:${mtT()[1]};font-size:28px">${E(v.school)}</h1></div><div style="text-align:center;margin:18px 0"><h2 style="display:inline-block;background:${mtT()[1]};color:#fff;padding:5px 24px;border-radius:4px;font-size:19px;margin:0">${D[cur][0]}</h2></div><p style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span>Serial no: ${b(v.serial)}</span><span>Date: ${E(v.date)}</span></p><div style="font-size:17px">${D[cur][2](v)}</div><p style="display:flex;justify-content:space-between;margin-top:70px;gap:24px"><span style="border-top:1px solid #111;min-width:140px;text-align:center">Prepared by</span><span style="border-top:1px solid #111;min-width:140px;text-align:center">Principal &amp; stamp</span></p></div>`;
+const inp=(k,l,t)=>`<div class="field"><label>${l}</label>${k==="rows"?`<textarea data-dc="${k}" rows="5" style="width:100%"></textarea>`:`<input data-dc="${k}" type="${t||"text"}" value="${E(v[k])}">`}</div>`;
 function page(){v={school:sess().school||"",date:new Date().toLocaleDateString("en-GB"),conduct:"Good",dues:"All dues cleared"};const d=D[cur],st=d[1].includes("name")?students():[];
-if(cur==="rollslip"){v.exam="Final Term 2026-27";v.rows="28-12-2026 - Monday - Biology - 9:00 AM – 12:00 PM\n29-12-2026 - Tuesday - Islamiyat - 9:00 AM – 12:00 PM\n30-12-2026 - Wednesday - Chemistry - 9:00 AM – 12:00 PM\n31-12-2026 - Thursday - English - 9:00 AM – 12:00 PM\n01-01-2027 - Friday - Urdu - 9:00 AM – 12:00 PM\n02-01-2027 - Saturday - Physics - 9:00 AM – 12:00 PM\n04-01-2027 - Monday - Maths - 9:00 AM – 12:00 PM"}
-const cls=cur==="rollslip"?[...new Set(mtRolls().map(x=>x.cls))]:[];return `<h1 class="page-title">${d[0]}</h1><p class="sub">Fill in the details, check the preview, then print.</p>${mtPick()}${cls.length?`<div class="panel" style="margin-bottom:16px"><div class="field"><label for="dcCls">Print slips for a whole class</label><select id="dcCls">${cls.map(c=>`<option value="${E(c)}">${E(c||"No class")}</option>`).join("")}</select></div><p class="sub">Fill in Exam, Exam centre and Papers below first.</p><div class="actions"><button class="btn primary" id="dcAll">Print all slips</button></div></div>`:""}<div class="panel">${st.length?`<div class="field"><label>Choose a registered student</label><select id="dcSt"><option value="">—</option>${st.map((x,i)=>`<option value="${i}">${E(x.name)} (${E(x.cls)})</option>`).join("")}</select></div>`:""}<div class="form-grid">${inp("school","School name")}${inp("serial","Serial no")}${inp("date","Issue date")}${d[1].split(" ").map(k=>inp(k,F[k],["amt","fine","deduct"].includes(k)?"number":"text")).join("")}</div>${cur==="rollslip"?`<div class="field"><label>School logo</label><input type="file" id="rsLogo" accept="image/*"></div>`:""}<div class="actions"><button class="btn primary" id="dcPrint">Print / save as PDF</button></div></div><div class="panel" style="margin-top:16px" id="dcPrev"></div>`}
+const cls=cur==="rollslip"?[...new Set(mtRolls().map(x=>x.cls))]:[];return `<h1 class="page-title">${d[0]}</h1><p class="sub">Fill in the details, check the preview, then print.</p>${mtPick()}${cls.length?`<div class="panel" style="margin-bottom:16px"><div class="field"><label for="dcCls">Print slips for a whole class</label><select id="dcCls">${cls.map(c=>`<option value="${E(c)}">${E(c||"No class")}</option>`).join("")}</select></div><p class="sub">Fill in Exam, Exam centre and Papers below first.</p><div class="actions"><button class="btn primary" id="dcAll">Print all slips</button></div></div>`:""}<div class="panel">${st.length?`<div class="field"><label>Choose a registered student</label><select id="dcSt"><option value="">—</option>${st.map((x,i)=>`<option value="${i}">${E(x.name)} (${E(x.cls)})</option>`).join("")}</select></div>`:""}<div class="form-grid">${inp("school","School name")}${inp("serial","Serial no")}${inp("date","Issue date")}${d[1].split(" ").map(k=>inp(k,F[k],["amt","fine","deduct"].includes(k)?"number":"text")).join("")}</div><div class="actions"><button class="btn primary" id="dcPrint">Print / save as PDF</button></div></div><div class="panel" style="margin-top:16px" id="dcPrev"></div>`}
 const show=()=>{$("#dcPrev").innerHTML=doc()};
-document.addEventListener("change",e=>{if(e.target.id!=="rsLogo"||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem("rs_logo",r.result)}catch(x){toast("Logo file is too large")}show()};r.readAsDataURL(e.target.files[0])});
 document.addEventListener("mt-tpl",()=>{if($("#dcPrev"))show()});
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.dc;if(k){v[k]=e.target.value;show()}});
 document.addEventListener("change",e=>{if(e.target.id!=="dcSt")return;const x=students()[e.target.value];if(!x)return;["name","father","roll","cls","dob","address","phone"].forEach(k=>{v[k]=x[k]||"";const i=$(`[data-dc="${k}"]`);if(i)i.value=v[k]});if(cur==="challan"){v.amt=x.fee||"";$('[data-dc="amt"]').value=v.amt}show()});
@@ -4055,9 +4020,11 @@ const rs=n=>"Rs "+Number(n).toLocaleString("en-PK");
 function facts(){const d=data(),m=day().slice(0,7),a=d.att[day()]||{},paid=d.fees.filter(f=>f.m===m);return{d,a,paid,present:Object.values(a).filter(v=>v==="P").length,marked:Object.keys(a).length,got:paid.reduce((t,f)=>t+(+f.amt||0),0),due:d.students.filter(x=>!paid.some(f=>f.sid===x.id))}}
 function home(){const F=facts(),h=new Date().getHours(),cls=[...new Set(F.d.students.map(x=>x.cls))].sort();
 const card=(v,l)=>`<div class="erp-card"><span>${l}</span><b>${v}</b></div>`;
-return `<div class="erp-hero"><div>${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><h2>${h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening"}, ${E(ses().school||ses().name)}</h2><div>${F.marked?`Today ${F.present} of ${F.marked} marked students are present.`:"Attendance is not marked yet today."}</div></div>
+const tools=[...document.querySelectorAll("#erpSide button[data-smtab]")].filter(n=>n.dataset.smtab!=="ov").map(n=>{const c=n.cloneNode(true),i=c.querySelector(".ico,.ei"),ic=i?i.textContent:"✨";if(i)i.remove();return `<button type="button" class="lx-tool" data-smtab="${E(n.dataset.smtab)}"><i aria-hidden="true">${ic}</i><span>${E(c.textContent.trim())}</span></button>`}).join("");
+return `<div class="erp-hero"><div class="lx-cube" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="lx-brand">MOHSIN TOOLS</div><div>${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><h2>${h<12?"Good Morning":h<17?"Good Afternoon":"Good Evening"}, ${E(ses().school||ses().name)}</h2><div>${F.marked?`Today ${F.present} of ${F.marked} marked students are present.`:"Attendance is not marked yet today."}</div></div>
 <div class="erp-cards">${card(F.d.students.length,"Total students")}${card(F.marked?Math.round(F.present*100/F.marked)+"%":"—","Attendance today")}${card(F.d.teachers.length,"Teachers")}${money()?card(rs(F.got),"Fees this month")+card(F.due.length,"Students with fee due"):""}</div>
 <div class="erp-quick">${[["students","➕ Add student"],["att","✅ Attendance"],["fees","💵 Collect fee"],["rollslip","🎫 Roll No Slip"],["compose","📝 Make paper"]].filter(q=>$(`#smNav [data-smtab="${q[0]}"]`)).map(q=>`<button type="button" data-smtab="${q[0]}">${q[1]}</button>`).join("")}</div>
+<input id="lxFind" type="search" placeholder="🔍 Search tools…" aria-label="Search tools"><div class="lx-grid">${tools}</div>
 <div class="erp-table"><h3>Class performance</h3>${cls.length?`<table><tr><th>Class</th><th>Students</th><th>Present today</th>${money()?"<th>Fee due</th>":""}</tr>${cls.map(c=>{const l=F.d.students.filter(x=>x.cls===c);return `<tr><td>${E(c||"—")}</td><td>${l.length}</td><td>${l.filter(x=>F.a[x.id]==="P").length}</td>${money()?`<td>${F.due.filter(x=>x.cls===c).length}</td>`:""}</tr>`}).join("")}</table>`:"<p>Register students to see classes here.</p>"}</div>`}
 function answer(q){const F=facts(),t=q.toLowerCase(),has=r=>r.test(t);
 const one=F.d.students.find(x=>x.name&&t.includes(x.name.toLowerCase()));
@@ -4070,7 +4037,7 @@ return "Ask about fees, attendance, students, teachers, or type a student's name
 document.body.insertAdjacentHTML("beforeend",'<nav id="erpSide" aria-label="School menu"></nav><button id="erpAsk" type="button">💬 School Assistant</button><div id="erpBox" role="dialog" aria-label="School Assistant"><b>School Assistant</b><div id="erpLog">Ask about fees, attendance or a student.</div><input id="erpQ" placeholder="Type a question, press Enter" aria-label="Question"></div>');
 let last="";
 setInterval(()=>{const x=ses(),on=!!(x&&x.provider==="school");document.body.classList.toggle("erp",on);if(!on){last="";$("#erpLog").textContent="Ask about fees, attendance or a student.";$("#erpBox").classList.remove("on");return}
-const nav=$("#smNav"),side=$("#erpSide");if(nav&&last!==nav.innerHTML){last=nav.innerHTML;side.innerHTML="<h3>"+E(x.school||"School")+"</h3>"+last;const IC={ov:"🏠",students:"🎓",teachers:"👩‍🏫",classes:"🏫",att:"✅",fees:"💵",feesheet:"📊",marks:"📈",salary:"💼",rules:"📘",idcard:"🪪",certificate:"🏅",grades:"🏆",dmc:"📄",timetable:"🗓",paper:"🧾",compose:"📝",rollslip:"🎫",datesheet:"📅",challan:"🧾",notices:"📢",logins:"🔑",profile:"⚙️"};side.querySelectorAll("button").forEach(n=>{const i=n.querySelector(".ico");if(i){i.textContent=IC[n.dataset.smtab]||"📄";i.className="ei"}})}
+const nav=$("#smNav"),side=$("#erpSide");if(nav&&last!==nav.innerHTML){last=nav.innerHTML;side.innerHTML='<h3><span class="lx-brand">MOHSIN TOOLS</span><small>'+E(x.school||"School")+"</small></h3>"+last;const IC={ov:"🏠",students:"🎓",teachers:"👩‍🏫",classes:"🏫",att:"✅",fees:"💵",feesheet:"📊",marks:"📈",salary:"💼",rules:"📘",idcard:"🪪",certificate:"🏅",grades:"🏆",dmc:"📄",timetable:"🗓",paper:"🧾",compose:"📝",rollslip:"🎫",datesheet:"📅",challan:"🧾",notices:"📢",logins:"🔑",profile:"⚙️"};side.querySelectorAll("button").forEach(n=>{const i=n.querySelector(".ico");if(i){i.textContent=IC[n.dataset.smtab]||"📄";i.className="ei"}})}
 const cur=window.currentPage,b=$("#smBody"),ov=$('[data-smtab="ov"].btn.primary');
 side.querySelectorAll("[data-smtab]").forEach(n=>n.classList.toggle("on",cur==="sm"?!!$(`[data-smtab="${n.dataset.smtab}"].btn.primary`):n.dataset.smtab===cur));
 if(b){const want=cur==="sm"&&!!ov;b.classList.toggle("has-home",want);let h=$("#erpHome");if(want&&!h){b.insertAdjacentHTML("afterbegin",'<div id="erpHome"></div>');$("#erpHome").innerHTML=home()}else if(!want&&h)h.remove()}},400);
@@ -4109,4 +4076,53 @@ localStorage.setItem("mt_sb_rt_"+c.email,j.refresh_token);localStorage.setItem("
 setInterval(()=>{if(!cred)return;if(Date.now()-cred.at>60000){cred=null;return}const x=ses();if(x&&x.provider==="school"&&(!x.role||x.role==="principal")&&x.email===cred.email){const c={email:cred.email,password:cred.password};cred=null;join(c).catch(e=>toast("Cloud not connected: "+e.message))}},800);
 })();
 </script>
+<style id="dmc-look">
+body.erp #content .page-title{border:0;padding:0;text-align:center;color:#2563eb;font-weight:800;font-size:clamp(26px,4vw,40px)}
+body.erp #content .page-title+.sub{text-align:center;max-width:640px;margin:6px auto 20px;font-weight:600}
+body.erp #content .panel{border:0;border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.10);padding:clamp(18px,2.6vw,28px);margin-bottom:16px}
+body.erp #content .panel h2{font-size:19px;display:flex;align-items:center;gap:8px;margin-top:0}
+[data-theme="light"] body.erp #content .panel{background:#fff}
+[data-theme="light"] body.erp #content .field :is(input,select,textarea){background:#f8fafc;border-color:#dbe3ee}
+body.erp #content .btn{border-radius:12px;padding-inline:18px}
+body.erp #content .btn.primary{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;border:0}
+body.erp #content .btn[data-tpl]{background-clip:border-box}
+</style>
+<style id="lux">
+:root{--lx1:#7c3aed;--lx2:#06b6d4;--lxbg:#eef1fb;--lxcard:rgba(255,255,255,.78);--lxink:#0f172a;--lxline:rgba(99,102,241,.22)}
+[data-theme="dark"]{--lxbg:#070a1a;--lxcard:rgba(22,28,60,.66);--lxink:#eef2ff;--lxline:rgba(129,140,248,.28)}
+html body{font-family:"Inter","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+html body.erp,html body.erp .app,html body.erp main{background:transparent!important}
+html body.erp{background:var(--lxbg)!important}
+body.erp::before{content:"";display:block!important;position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 40% at 20% 20%,rgba(124,58,237,.28),transparent 70%),radial-gradient(35% 35% at 80% 30%,rgba(6,182,212,.25),transparent 70%),radial-gradient(40% 40% at 55% 85%,rgba(236,72,153,.18),transparent 70%);animation:lxmove 18s ease-in-out infinite alternate}
+@keyframes lxmove{to{transform:translate3d(5%,-4%,0) scale(1.08)}}
+body.erp :is(#content .panel,.erp-card,.erp-table,#erpBox,#erpHome .erp-quick button,.lx-tool){background:var(--lxcard)!important;color:var(--lxink)!important;border:1px solid var(--lxline)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.erp #content :is(.erp-card span,.erp-table th){color:var(--lxink);opacity:.75}
+body.erp .top-actions .btn{border-radius:12px;transition:.25s}
+body.erp .top-actions .btn:hover{box-shadow:0 0 18px rgba(6,182,212,.55);transform:translateY(-2px)}
+body.erp #content .page-title{background:linear-gradient(90deg,var(--lx1),var(--lx2));-webkit-background-clip:text;background-clip:text;color:transparent!important;letter-spacing:-.5px}
+body.erp .erp-hero{position:relative;overflow:hidden;padding:36px 30px;border-radius:26px;background:linear-gradient(125deg,#1e1b4b,#4c1d95 45%,#0e7490);box-shadow:0 20px 50px rgba(76,29,149,.38)}
+.erp-hero>div:not(.lx-cube){position:relative}
+.lx-brand{font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#67e8f9,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lx-cube{position:absolute;right:60px;top:50%;width:90px;height:90px;margin-top:-45px;transform-style:preserve-3d;animation:lxspin 14s linear infinite;opacity:.8}
+.lx-cube b{position:absolute;inset:0;border:1px solid #a5f3fc;background:rgba(34,211,238,.10);box-shadow:0 0 22px rgba(34,211,238,.6) inset}
+.lx-cube b:nth-child(1){transform:translateZ(45px)}.lx-cube b:nth-child(2){transform:rotateY(180deg) translateZ(45px)}.lx-cube b:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.lx-cube b:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}.lx-cube b:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.lx-cube b:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
+@keyframes lxspin{from{transform:rotateX(-25deg) rotateY(0)}to{transform:rotateX(-25deg) rotateY(360deg)}}
+@media(max-width:600px){.lx-cube{display:none}}
+#lxFind{width:100%;box-sizing:border-box;min-height:52px;margin:4px 0 14px;padding:0 18px;border-radius:16px;border:1px solid var(--lxline);background:var(--lxcard);color:var(--lxink);font-size:16px}
+#lxFind:focus{outline:2px solid var(--lx2);box-shadow:0 0 22px rgba(6,182,212,.4)}
+.lx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.lx-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:18px 10px;border-radius:18px!important;cursor:pointer;font-weight:700;transition:transform .25s,box-shadow .25s}
+.lx-tool i{font-style:normal;font-size:30px}.lx-tool[hidden]{display:none}
+.lx-tool:hover,.lx-tool:focus-visible,body.erp .erp-card:hover{transform:perspective(600px) rotateX(6deg) translateY(-5px);box-shadow:0 14px 30px rgba(124,58,237,.32),0 0 0 1px var(--lx2)}
+.erp-card{transition:transform .25s,box-shadow .25s}
+#erpSide{background:linear-gradient(180deg,#0b0f2a,#1e1650)!important}
+#erpSide small{display:block;font-weight:500;color:#a5b4fc;margin-top:4px}
+#erpSide button{transition:.2s}#erpSide button.on,#erpSide button:hover{background:linear-gradient(90deg,var(--lx1),#0891b2)!important;box-shadow:0 0 18px rgba(124,58,237,.55)}
+body.erp #erpAsk,body.erp #content .btn.primary{background:linear-gradient(135deg,var(--lx1),var(--lx2));box-shadow:0 8px 22px rgba(124,58,237,.35)}
+body.erp footer::after{content:"MOHSIN TOOLS · Developed by Muhammad Mohsin Mushtaq";display:block;font-weight:700}
+body.locked #smModal{background:radial-gradient(circle at 20% 15%,#4c1d95,transparent 45%),radial-gradient(circle at 85% 85%,#0e7490,transparent 45%),#070a1a!important}
+body.locked #smModal .pc-box{border-radius:24px;box-shadow:0 0 60px rgba(34,211,238,.35)}
+body.locked #smModal .pc-box::before{content:"MOHSIN TOOLS";display:block;text-align:center;font-weight:900;font-size:24px;letter-spacing:3px;color:#7c3aed;margin-bottom:14px}
+</style>
+<script>document.addEventListener("input",e=>{if(e.target.id!=="lxFind")return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".lx-tool").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))});</script>
 </body></html>
