@@ -3833,7 +3833,7 @@ const logo=n=>L()?`<img src="${E(L())}" alt="School logo" style="width:${n}px;he
 const fill=x=>E(x)||"________";
 const sig=t=>`<div style="min-width:180px;text-align:center"><div style="border-top:1.5px solid #111;padding-top:4px;font-weight:700">${t}</div></div>`;
 function cert(v,title,sub,seal,body){const[,c,g]=mtT();
-return `<style>@page{size:A4 landscape;margin:6mm}</style><div style="position:relative;overflow:hidden;box-sizing:border-box;min-width:820px;aspect-ratio:1.5/1;background:#fff;color:#111;font-family:Georgia,'Times New Roman',serif;text-align:center;padding:30px 60px;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:10px solid ${c};outline:4px solid ${g};outline-offset:-18px">
+return `<style>@page{size:A4 landscape;margin:6mm}</style><div style="position:relative;overflow:hidden;clip-path:inset(0);box-sizing:border-box;min-width:820px;aspect-ratio:1.5/1;background:#fff;color:#111;font-family:Georgia,'Times New Roman',serif;text-align:center;padding:30px 60px;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:10px solid ${c};outline:4px solid ${g};outline-offset:-18px">
 ${["left:-110px;top:-110px","right:-110px;top:-110px","left:-110px;bottom:-110px","right:-110px;bottom:-110px"].map(p=>`<i style="position:absolute;${p};width:180px;height:180px;transform:rotate(45deg);background:${c};border:10px solid ${g}"></i>`).join("")}
 <div style="position:absolute;left:38px;top:34px">${logo(104)}</div>
 <div style="margin:0 100px"><div style="font-size:32px;font-weight:900;color:${c};text-transform:uppercase">${E(v.school)}</div></div>
@@ -4179,6 +4179,26 @@ if(a==="copy"){navigator.clipboard&&navigator.clipboard.writeText(TO).then(()=>t
 const s=window.auSession&&window.auSession(),sub=encodeURIComponent("Website problem"+(s&&s.school?" - "+s.school:"")),body=encodeURIComponent(document.getElementById("hpText").value.slice(0,1500)+"\n\nSchool: "+((s&&s.school)||"")+"\nSchool email: "+((s&&s.email)||""));
 if(a==="gmail")window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+TO+"&su="+sub+"&body="+body,"_blank","noopener");
 else location.href="mailto:"+TO+"?subject="+sub+"&body="+body});
+})();
+</script>
+<style id="cf-css">
+#cfBox{position:fixed;inset:0;z-index:3300;background:#0009;display:flex;align-items:center;justify-content:center;padding:14px}#cfBox[hidden]{display:none}
+#cfBox>div{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;color:#0f172a;border-radius:20px;padding:20px}
+#cfBox h2{margin:0 0 12px;color:#0f172a}#cfList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+#cfBox :is(button,a){min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;border:1px solid #c7d2fe;background:#eef2ff;color:#1e1b4b;font-weight:700;padding:8px;cursor:pointer;text-decoration:none;margin-top:0}
+#cfBox a{background:#4f46e5;color:#fff;margin-bottom:8px}
+</style>
+<script id="cf-js">
+(function(){
+const ids=["slc","position","character","bonafide","experience","certificate","dmc","idcard","rollslip","datesheet","admission","challan","salaryslip"];
+document.body.insertAdjacentHTML("beforeend",'<div id="cfBox" hidden role="dialog" aria-label="Certificate File"><div><h2>📁 Certificate File</h2><div id="cfList"></div><a href="school-certificates.pdf" download>⬇ Download blank forms (PDF)</a><button type="button" id="cfClose" style="width:100%">Close</button></div></div>');
+const box=document.getElementById("cfBox"),list=document.getElementById("cfList");
+setInterval(()=>{const s=window.auSession&&window.auSession();if(!s||s.provider!=="school"){box.hidden=true;return}
+const side=document.getElementById("erpSide"),q=document.querySelector(".erp-quick");
+[side,q].forEach(p=>{if(p&&!p.querySelector(".cfOpen")){const b=document.createElement("button");b.type="button";b.className="cfOpen";b.textContent="📁 Certificate File";if(p===side&&p.children[1])p.insertBefore(b,p.children[1]);else p.prepend(b)}})},600);
+document.addEventListener("click",e=>{
+if(e.target.closest(".cfOpen")){list.innerHTML="";ids.forEach(id=>{const src=document.querySelector(`#smNav [data-smtab="${id}"]`);if(!src)return;const b=document.createElement("button");b.type="button";b.dataset.smtab=id;const c=src.cloneNode(true);c.querySelectorAll(".ico,.ei").forEach(i=>i.remove());b.textContent="📄 "+c.textContent.trim();list.append(b)});box.hidden=false;return}
+if(e.target.id==="cfClose"||e.target.closest("#cfList button"))setTimeout(()=>box.hidden=true,0)});
 })();
 </script>
 </body></html>
